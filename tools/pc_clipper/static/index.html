@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zval PC 本地批量切片工具</title>
+<style>
+  :root {
+    --bg: #0f1216;
+    --surface: #1a1f26;
+    --elev: #232a34;
+    --border: #2c3542;
+    --red: #ff4655;
+    --cyan: #38bdf8;
+    --gold: #f5a623;
+    --green: #2ecc71;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
+  .brand { font-size: 18px; font-weight: 700; letter-spacing: .5px; }
+  .brand span { color: var(--red); }
+  .status-bar { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+  .badge { padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; background: var(--elev); border: 1px solid var(--border); }
+  .badge.ok { color: var(--green); border-color: var(--green); }
+  .badge.err { color: var(--red); border-color: var(--red); }
+  main { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; padding: 16px 20px; max-width: 1600px; margin: 0 auto; }
+  @media (max-width: 1080px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 10px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  input, select, textarea { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  input[type="text"], select, textarea { flex: 1; min-width: 120px; }
+  button { cursor: pointer; border: 1px solid var(--border); background: var(--elev); color: var(--text); border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; }
+  button.primary { background: var(--red); border-color: var(--red); color: #fff; }
+  button.gold { background: var(--gold); border-color: var(--gold); color: #0f1216; }
+  button.cyan { border-color: var(--cyan); color: var(--cyan); }
+  button.active { border-color: var(--gold); color: var(--gold); background: rgba(245,166,35,.15); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .video-wrap { position: relative; background: #000; border-radius: 10px; overflow: hidden; cursor: crosshair; }
+  video { width: 100%; display: block; max-height: 440px; }
+  .focus-dot { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid var(--gold); border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 2px rgba(0,0,0,.6); display: none; }
+  .focus-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--red); }
+  .chip-group { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .chip { padding: 5px 10px; border-radius: 999px; font-size: 12px; background: var(--bg); border: 1px solid var(--border); cursor: pointer; user-select: none; }
+  .chip.on { border-color: var(--gold); color: var(--gold); background: rgba(245,166,35,.16); }
+  .minimap-box { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 360px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  canvas#minimap { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .queue-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 6px; font-size: 12px; }
+  .log-box { background: #090b0e; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: Consolas, monospace; font-size: 12px; max-height: 180px; overflow: auto; white-space: pre-wrap; color: var(--muted); }
+  .qr-panel { display: none; gap: 16px; align-items: center; background: var(--bg); border: 1px solid var(--green); border-radius: 12px; padding: 14px; margin-top: 10px; flex-wrap: wrap; }
+  canvas#qrCanvas { background: #fff; padding: 8px; border-radius: 8px; }
+  .hint { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>ZVAL</span> · PC 本地批量切片工具</div>
+  <div class="status-bar">
+    <span id="ffmpegBadge" class="badge">检测 ffmpeg 中...</span>
+    <input id="ffmpegPathInput" type="text" placeholder="自定义 ffmpeg.exe 路径" style="width:260px;flex:none" />
+    <button onclick="saveFfmpegPath()">应用路径</button>
+  </div>
+</header>
+
+<main>
+  <!-- Left Column: Video & Timeline & Queue -->
+  <div>
+    <div class="card">
+      <h3>1. 加载本地合集视频 <span class="hint">快捷键：[ 设起点 ｜ M 设瞄点帧 ｜ ] 设终点 ｜ 空格 播放/暂停</span></h3>
+      <div class="row">
+        <button class="primary" onclick="pickVideoDialog()">选择本地视频文件</button>
+        <input id="videoPathInput" type="text" placeholder="或直接粘贴本地视频完整路径后点加载..." />
+        <button onclick="registerVideoPath()">加载路径</button>
+      </div>
+      <div class="video-wrap" id="videoWrap">
+        <video id="videoEl" controls preload="metadata"></video>
+        <div id="focusDot" class="focus-dot"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button onclick="markStart()">[ 设起点: <span id="startVal">0.00s</span></button>
+        <button class="gold" onclick="markAim()">M 设瞄点帧: <span id="aimVal">0.00s</span></button>
+        <button onclick="markEnd()">] 设终点: <span id="endVal">0.00s</span></button>
+        <span class="hint" id="focusHint">聚焦点: (0.50, 0.50) · 点击视频画面可重设 2x 放大中心</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3. 待切队列 (<span id="queueCount">0</span> 条)
+        <button class="primary" id="exportBtn" onclick="startBatchExport()" disabled>一键批量切片并生成二维码</button>
+      </h3>
+      <div id="queueList" class="hint">尚无待切点位，配置右侧元数据后点“加入待切队列”。</div>
+      <div class="log-box" id="logBox" style="margin-top:10px">等待导出任务...</div>
+
+      <div class="qr-panel" id="qrPanel">
+        <canvas id="qrCanvas" width="180" height="180"></canvas>
+        <div style="flex:1;min-width:220px">
+          <div style="font-weight:700;color:var(--green);margin-bottom:6px">✓ 点位包已就绪，请用手机自带相机/浏览器扫码下载</div>
+          <div class="row">
+            <label class="hint">局域网网卡：</label>
+            <select id="lanIpSelect" onchange="renderQr()"></select>
+          </div>
+          <div id="downloadUrlText" style="font-family:Consolas,monospace;font-size:12px;color:var(--cyan);word-break:break-all;margin:6px 0"></div>
+          <div id="shaText" class="hint" style="word-break:break-all"></div>
+          <div class="hint" style="margin-top:6px">提示：若扫码超时，请确认手机与电脑在同一 Wi-Fi 且 Windows 防火墙已放行专用网络；压缩包也已自动保存在 tools/pc_clipper/exports/ 目录。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Metadata + Big Minimap Pinning -->
+  <div>
+    <div class="card">
+      <h3>2. 点位元数据与大屏小地图标点</h3>
+      <div class="row">
+        <select id="mapSelect" onchange="onMapChange()"></select>
+        <select id="agentSelect" onchange="onAgentChange()"></select>
+      </div>
+      <div class="row">
+        <select id="abilitySelect"></select>
+        <select id="sideSelect">
+          <option value="ATTACK">进攻方 (ATTACK)</option>
+          <option value="DEFENSE">防守方 (DEFENSE)</option>
+          <option value="ANY">攻防通用 (ANY)</option>
+        </select>
+      </div>
+      <div class="row">
+        <input id="titleInput" type="text" placeholder="标题（可留空，App 自动拼接）" />
+        <select id="areaSelect"></select>
+      </div>
+      <div class="chip-group" id="actionChips"></div>
+      <div class="row">
+        <input id="noteInput" type="text" placeholder="一句话口诀 / 参照物（可选）" />
+      </div>
+      <div class="row">
+        <input id="sourceUrlInput" type="text" placeholder="原视频链接 URL（可选）" />
+      </div>
+
+      <div class="row" style="margin-top:8px">
+        <button id="modePointBtn" class="active" onclick="setTargetType('POINT')">单点落点 (烟/闪/火)</button>
+        <button id="modeWallBtn" onclick="setTargetType('WALL')">墙体线段 (3 锚点)</button>
+        <button class="cyan" id="calloutToggleBtn" onclick="toggleCallouts()">地名: 关</button>
+        <button onclick="clearPins()">清除标点</button>
+      </div>
+      <div class="hint" id="pinStepHint" style="margin-bottom:6px">标点步骤：左键依次点击 [① 站位(绿) → ② 落点(金)]，滚轮缩放，右键拖拽平移</div>
+      <div class="minimap-box">
+        <canvas id="minimap" width="520" height="520"></canvas>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="gold" style="width:100%;padding:11px" onclick="addToQueue()">+ 加入待切队列</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// Minimal inline Byte-mode QR Code generator (ISO/IEC 18004, Version 1-10 ECC-L, zero external deps)
+const MiniQR = (() => {
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+  const rsPoly = (deg) => {
+    let p = [1];
+    for (let i = 0; i < deg; i++) {
+      const n = new Array(p.length + 1).fill(0);
+      for (let j = 0; j < p.length; j++) { n[j] ^= p[j]; n[j + 1] ^= gfMul(p[j], EXP[i]); }
+      p = n;
+    }
+    return p;
+  };
+  const rsEncode = (data, ecLen) => {
+    const gen = rsPoly(ecLen);
+    const msg = data.concat(new Array(ecLen).fill(0));
+    for (let i = 0; i < data.length; i++) {
+      const c = msg[i];
+      if (c !== 0) for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], c);
+    }
+    return msg.slice(data.length);
+  };
+  // Version table (L level): [ver, totalCodewords, ecPerBlock, blocks, alignPos[]]
+  const VERS = [
+    [1,26,7,1,[]],[2,44,10,1,[6,18]],[3,70,15,1,[6,22]],[4,100,20,1,[6,26]],
+    [5,134,26,1,[6,30]],[6,172,18,2,[6,34]],[7,196,20,2,[6,22,38]],[8,242,24,2,[6,24,42]],
+    [9,292,30,2,[6,26,46]],[10,346,18,4,[6,28,50]]
+  ];
+  function generate(text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let cfg = null;
+    for (const v of VERS) {
+      const dataCap = v[1] - v[2] * v[3];
+      const hdrBytes = v[0] <= 9 ? 2 : 3;
+      if (bytes.length + hdrBytes <= dataCap) { cfg = v; break; }
+    }
+    if (!cfg) throw new Error('URL too long for inline QR');
+    const [ver, totalCW, ecPerBlk, blocks, align] = cfg;
+    const dataCap = totalCW - ecPerBlk * blocks;
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, ver <= 9 ? 8 : 16);
+    for (const b of bytes) pushBits(b, 8);
+    pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    const dataCW = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let byte = 0; for (let k = 0; k < 8; k++) byte = (byte << 1) | bits[i + k];
+      dataCW.push(byte);
+    }
+    const pads = [0xec, 0x11];
+    for (let i = 0; dataCW.length < dataCap; i++) dataCW.push(pads[i % 2]);
+
+    const blkSize = Math.floor(dataCap / blocks), extra = dataCap % blocks;
+    const dBlks = [], eBlks = [];
+    let pos = 0;
+    for (let b = 0; b < blocks; b++) {
+      const sz = blkSize + (b >= blocks - extra ? 1 : 0);
+      const db = dataCW.slice(pos, pos + sz); pos += sz;
+      dBlks.push(db); eBlks.push(rsEncode(db, ecPerBlk));
+    }
+    const finalCW = [];
+    const maxD = Math.max(...dBlks.map(b => b.length));
+    for (let i = 0; i < maxD; i++) for (const b of dBlks) if (i < b.length) finalCW.push(b[i]);
+    for (let i = 0; i < ecPerBlk; i++) for (const b of eBlks) finalCW.push(b[i]);
+
+    const size = ver * 4 + 17;
+    const mod = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+    const setM = (r, c, v, fn = true) => { if (r >= 0 && r < size && c >= 0 && c < size) { mod[r][c] = v; if (fn) isFunc[r][c] = 1; } };
+    const finder = (r0, c0) => {
+      for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+        const inside = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+        const dark = inside && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+        setM(r0 + r, c0 + c, dark ? 1 : 0);
+      }
+    };
+    finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+    for (let i = 8; i < size - 8; i++) { setM(6, i, i % 2 === 0 ? 1 : 0); setM(i, 6, i % 2 === 0 ? 1 : 0); }
+    for (const r of align) for (const c of align) {
+      if (isFunc[r][c]) continue;
+      for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++)
+        setM(r + dr, c + dc, (Math.max(Math.abs(dr), Math.abs(dc)) !== 1) ? 1 : 0);
+    }
+    setM(size - 8, 8, 1);
+    // Reserve format areas
+    for (let i = 0; i < 9; i++) { if (i !== 6) { isFunc[8][i] = 1; isFunc[i][8] = 1; } }
+    for (let i = 0; i < 8; i++) { isFunc[8][size - 1 - i] = 1; isFunc[size - 1 - i][8] = 1; }
+    if (ver >= 7) {
+      // Version info bits (ver 7..10)
+      const VBITS = {7:0x07c94,8:0x085bc,9:0x09a99,10:0x0a4d3};
+      let vInfo = VBITS[ver];
+      for (let i = 0; i < 18; i++) {
+        const bit = (vInfo >> i) & 1;
+        setM(Math.floor(i / 3), size - 11 + (i % 3), bit);
+        setM(size - 11 + (i % 3), Math.floor(i / 3), bit);
+      }
+    }
+    // Place data bits with mask 0 ((r + c) % 2 == 0)
+    const allBits = [];
+    for (const cw of finalCW) for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+    let bi = 0, dir = -1;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let row = dir < 0 ? size - 1 : 0; row >= 0 && row < size; row += dir) {
+        for (let k = 0; k < 2; k++) {
+          const c = col - k;
+          if (!isFunc[row][c]) {
+            const bit = bi < allBits.length ? allBits[bi++] : 0;
+            mod[row][c] = bit ^ (((row + c) % 2 === 0) ? 1 : 0);
+          }
+        }
+      }
+      dir = -dir;
+    }
+    // Format bits for ECC L (01) + Mask 0 (000) -> 01000 -> BCH+XOR = 0x77c4 (111011111000100)
+    const fmt = 0x77c4;
+    const fBit = (i) => (fmt >> i) & 1;
+    for (let i = 0; i <= 5; i++) setM(8, i, fBit(14 - i));
+    setM(8, 7, fBit(8)); setM(8, 8, fBit(7)); setM(7, 8, fBit(6));
+    for (let i = 0; i <= 5; i++) setM(5 - i, 8, fBit(5 - i));
+    for (let i = 0; i <= 7; i++) setM(8, size - 1 - i, fBit(i));
+    for (let i = 0; i <= 6; i++) setM(size - 7 + i, 8, fBit(14 - i));
+    return mod;
+  }
+  function drawToCanvas(canvas, text) {
+    const m = generate(text), n = m.length, pad = 2, scale = Math.floor(canvas.width / (n + pad * 2)) || 3;
+    const dim = (n + pad * 2) * scale;
+    canvas.width = dim; canvas.height = dim;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, dim, dim);
+    ctx.fillStyle = '#0f1216';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m[r][c] === 1) ctx.fillRect((c + pad) * scale, (r + pad) * scale, scale, scale);
+  }
+  return { drawToCanvas };
+})();
+
+let snapshot = { agents: [], maps: [], presets: { areas: [], actions: [] }, lanIps: [], port: 8765 };
+let currentVideoId = null;
+let startSec = 0, aimAbsSec = 0, endSec = 0;
+let aimFocusX = 0.5, aimFocusY = 0.5;
+let selectedActions = new Set();
+let targetType = 'POINT';
+let pins = { stand: null, land: null, wallEnd: null };
+let showCallouts = false;
+let mapZoom = 1, mapPanX = 0, mapPanY = 0, isPanning = false, panLast = null;
+let mapImg = new Image();
+let queue = [];
+let latestDownloadPath = '';
+
+async function init() {
+  const res = await fetch('/api/snapshot');
+  snapshot = await res.json();
+  updateFfmpegBadge(snapshot.ffmpeg);
+
+  const mapSel = document.getElementById('mapSelect');
+  snapshot.maps.forEach(m => {
+    const o = document.createElement('option');
+    o.value = m.uuid; o.textContent = `${m.displayName} (${m.englishName || ''})`;
+    mapSel.appendChild(o);
+  });
+  const agSel = document.getElementById('agentSelect');
+  snapshot.agents.forEach(a => {
+    const o = document.createElement('option');
+    o.value = a.uuid; o.textContent = `${a.displayName} (${a.englishName || ''})`;
+    agSel.appendChild(o);
+  });
+  const areaSel = document.getElementById('areaSelect');
+  areaSel.innerHTML = '<option value="">区域标签（可选）</option>';
+  (snapshot.presets.areas || []).forEach(ar => {
+    const o = document.createElement('option'); o.value = ar; o.textContent = ar; areaSel.appendChild(o);
+  });
+  const chipWrap = document.getElementById('actionChips');
+  (snapshot.presets.actions || []).forEach(act => {
+    const el = document.createElement('span');
+    el.className = 'chip'; el.textContent = act;
+    el.onclick = () => {
+      if (selectedActions.has(act)) { selectedActions.delete(act); el.classList.remove('on'); }
+      else { selectedActions.add(act); el.classList.add('on'); }
+    };
+    chipWrap.appendChild(el);
+  });
+  const ipSel = document.getElementById('lanIpSelect');
+  (snapshot.lanIps || []).forEach(entry => {
+    const o = document.createElement('option');
+    o.value = entry.ip; o.textContent = `${entry.ip} (${entry.tag})`;
+    ipSel.appendChild(o);
+  });
+
+  onMapChange();
+  onAgentChange();
+  setupCanvasEvents();
+  setupVideoFocusAndKeys();
+}
+
+function updateFfmpegBadge(info) {
+  const b = document.getElementById('ffmpegBadge');
+  const inp = document.getElementById('ffmpegPathInput');
+  if (info && info.ok) {
+    b.className = 'badge ok'; b.textContent = `✓ ffmpeg (${info.encoder || 'H.264'}) 就绪`;
+    inp.value = info.path || '';
+  } else {
+    b.className = 'badge err'; b.textContent = '✗ ' + ((info && info.error) || '未检测到 ffmpeg');
+    inp.value = (info && info.path) || '';
+  }
+}
+
+async function saveFfmpegPath() {
+  const path = document.getElementById('ffmpegPathInput').value.trim();
+  const res = await fetch('/api/config/ffmpeg', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ path }) });
+  const data = await res.json();
+  updateFfmpegBadge(data);
+}
+
+async function pickVideoDialog() {
+  const res = await fetch('/api/video/register', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ mode: 'dialog' }) });
+  const data = await res.json();
+  if (!res.ok) { alert(data.error || '选择失败'); return; }
+  applyLoadedVideo(data);
+}
+async function registerVideoPath() {
+  const path = document.getElementById('videoPathInput').value.trim();
+  const res = await fetch('/api/video/register', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ mode: 'path', path }) });
+  const data = await res.json();
+  if (!res.ok) { alert(data.error || '加载失败'); return; }
+  applyLoadedVideo(data);
+}
+function applyLoadedVideo(data) {
+  currentVideoId = data.videoId;
+  document.getElementById('videoPathInput').value = data.path;
+  const v = document.getElementById('videoEl');
+  v.src = `/api/video?id=${encodeURIComponent(currentVideoId)}`;
+  v.load();
+  document.getElementById('logBox').textContent = `已加载视频：${data.fileName} (${(data.sizeBytes / 1048576).toFixed(1)} MB)`;
+}
+
+function setupVideoFocusAndKeys() {
+  const wrap = document.getElementById('videoWrap');
+  const v = document.getElementById('videoEl');
+  const dot = document.getElementById('focusDot');
+  wrap.addEventListener('click', (e) => {
+    const rect = v.getBoundingClientRect();
+    if (e.clientY > rect.bottom - 42) return; // ignore native controls
+    aimFocusX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    aimFocusY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    dot.style.left = (aimFocusX * 100) + '%';
+    dot.style.top = (aimFocusY * 100) + '%';
+    dot.style.display = 'block';
+    document.getElementById('focusHint').textContent = `聚焦点: (${aimFocusX.toFixed(2)}, ${aimFocusY.toFixed(2)})`;
+  });
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (e.key === '[') markStart();
+    else if (e.key === ']') markEnd();
+    else if (e.key.toLowerCase() === 'm') markAim();
+    else if (e.code === 'Space') { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  });
+}
+
+function markStart() {
+  startSec = document.getElementById('videoEl').currentTime || 0;
+  document.getElementById('startVal').textContent = startSec.toFixed(2) + 's';
+}
+function markAim() {
+  aimAbsSec = document.getElementById('videoEl').currentTime || 0;
+  document.getElementById('aimVal').textContent = aimAbsSec.toFixed(2) + 's';
+}
+function markEnd() {
+  endSec = document.getElementById('videoEl').currentTime || 0;
+  document.getElementById('endVal').textContent = endSec.toFixed(2) + 's';
+}
+
+function getCurrentMap() { return snapshot.maps.find(m => m.uuid === document.getElementById('mapSelect').value); }
+function onMapChange() {
+  const m = getCurrentMap();
+  clearPins();
+  mapZoom = 1; mapPanX = 0; mapPanY = 0;
+  if (m && m.minimapRelPath) {
+    mapImg = new Image();
+    mapImg.onload = () => drawMinimap();
+    mapImg.src = `/api/snapshot/images/${m.minimapRelPath.replace(/^images\//, '')}`;
+  } else { drawMinimap(); }
+}
+function onAgentChange() {
+  const a = snapshot.agents.find(x => x.uuid === document.getElementById('agentSelect').value);
+  const sel = document.getElementById('abilitySelect');
+  sel.innerHTML = '';
+  if (!a) return;
+  a.abilities.forEach(ab => {
+    const o = document.createElement('option');
+    o.value = ab.id;
+    o.textContent = `${ab.keyHint ? '[' + ab.keyHint + '] ' : ''}${ab.displayName}`;
+    sel.appendChild(o);
+  });
+}
+
+function setTargetType(t) {
+  targetType = t;
+  document.getElementById('modePointBtn').classList.toggle('active', t === 'POINT');
+  document.getElementById('modeWallBtn').classList.toggle('active', t === 'WALL');
+  pins.wallEnd = null;
+  updatePinHint();
+  drawMinimap();
+}
+function toggleCallouts() {
+  showCallouts = !showCallouts;
+  document.getElementById('calloutToggleBtn').textContent = `地名: ${showCallouts ? '开' : '关'}`;
+  drawMinimap();
+}
+function clearPins() {
+  pins = { stand: null, land: null, wallEnd: null };
+  updatePinHint();
+  drawMinimap();
+}
+function updatePinHint() {
+  const h = document.getElementById('pinStepHint');
+  if (targetType === 'POINT') {
+    h.textContent = `单点模式：左键依次点 [① 站位(绿): ${pins.stand?'✓':'待点'} → ② 落点(金): ${pins.land?'✓':'待点'}]，滚轮缩放，右键拖拽`;
+  } else {
+    h.textContent = `墙线模式：左键依次点 [① 站位(绿): ${pins.stand?'✓':'待点'} → ② 墙起点(金): ${pins.land?'✓':'待点'} → ③ 墙终点(红): ${pins.wallEnd?'✓':'待点'}]`;
+  }
+}
+
+function setupCanvasEvents() {
+  const cv = document.getElementById('minimap');
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.15 : 0.87;
+    mapZoom = Math.max(1, Math.min(5, mapZoom * factor));
+    drawMinimap();
+  });
+  cv.addEventListener('mousedown', e => {
+    if (e.button === 2) { isPanning = true; panLast = { x: e.clientX, y: e.clientY }; return; }
+    if (e.button !== 0) return;
+    const rect = cv.getBoundingClientRect();
+    const cx = (e.clientX - rect.left) * (cv.width / rect.width);
+    const cy = (e.clientY - rect.top) * (cv.height / rect.height);
+    const nx = ((cx - cv.width / 2 - mapPanX) / (cv.width * mapZoom)) + 0.5;
+    const ny = ((cy - cv.height / 2 - mapPanY) / (cv.height * mapZoom)) + 0.5;
+    if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return;
+    const pt = { x: Number(nx.toFixed(4)), y: Number(ny.toFixed(4)) };
+    if (!pins.stand) pins.stand = pt;
+    else if (!pins.land) pins.land = pt;
+    else if (targetType === 'WALL' && !pins.wallEnd) pins.wallEnd = pt;
+    else { pins.land = pt; pins.wallEnd = null; }
+    updatePinHint();
+    drawMinimap();
+  });
+  window.addEventListener('mousemove', e => {
+    if (!isPanning || !panLast) return;
+    mapPanX += (e.clientX - panLast.x) * 1.4;
+    mapPanY += (e.clientY - panLast.y) * 1.4;
+    panLast = { x: e.clientX, y: e.clientY };
+    drawMinimap();
+  });
+  window.addEventListener('mouseup', () => { isPanning = false; });
+}
+
+function drawMinimap() {
+  const cv = document.getElementById('minimap'), ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.save();
+  ctx.translate(cv.width / 2 + mapPanX, cv.height / 2 + mapPanY);
+  ctx.scale(mapZoom, mapZoom);
+  ctx.translate(-cv.width / 2, -cv.height / 2);
+  if (mapImg.complete && mapImg.naturalWidth > 0) {
+    ctx.drawImage(mapImg, 0, 0, cv.width, cv.height);
+  }
+  const toPx = p => ({ x: p.x * cv.width, y: p.y * cv.height });
+  if (showCallouts) {
+    const m = getCurrentMap();
+    ctx.font = `600 ${Math.max(9, 12 / Math.min(mapZoom, 2.2))}px "Microsoft YaHei", sans-serif`;
+    ctx.textAlign = 'center';
+    (m?.callouts || []).forEach(c => {
+      if (mapZoom < 1.6 && !c.isSiteAnchor) return;
+      const px = c.normX * cv.width, py = c.normY * cv.height;
+      ctx.fillStyle = c.isSiteAnchor ? '#f5a623' : '#94a3b8';
+      ctx.fillText(c.displayLabel, px, py);
+    });
+  }
+  const r = 8 / Math.min(mapZoom, 2.5);
+  if (pins.stand && pins.land) {
+    const a = toPx(pins.stand), b = toPx(pins.land);
+    ctx.strokeStyle = '#2ecc71'; ctx.lineWidth = 2.5 / Math.min(mapZoom, 2.5);
+    ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (targetType === 'WALL' && pins.land && pins.wallEnd) {
+    const a = toPx(pins.land), b = toPx(pins.wallEnd);
+    ctx.strokeStyle = '#f5a623'; ctx.lineWidth = 4.5 / Math.min(mapZoom, 2.5);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+  const dot = (p, color) => {
+    const q = toPx(p);
+    ctx.fillStyle = color; ctx.strokeStyle = '#0f1216'; ctx.lineWidth = 2 / Math.min(mapZoom, 2.5);
+    ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  };
+  if (pins.stand) dot(pins.stand, '#2ecc71');
+  if (pins.land) dot(pins.land, '#f5a623');
+  if (pins.wallEnd) dot(pins.wallEnd, '#ff4655');
+  ctx.restore();
+}
+
+function addToQueue() {
+  if (!currentVideoId) { alert('请先加载本地视频'); return; }
+  if (endSec <= startSec) { alert('请先用 [ 和 ] 设定合法的起止时间（终点须大于起点）'); return; }
+  if (targetType === 'WALL' && (!pins.land || !pins.wallEnd)) { alert('墙体模式请在小地图点选墙起点与墙终点'); return; }
+  const aimOff = (aimAbsSec >= startSec && aimAbsSec <= endSec) ? (aimAbsSec - startSec) : Math.min(1.0, (endSec - startSec) / 2);
+  queue.push({
+    title: document.getElementById('titleInput').value.trim(),
+    mapUuid: document.getElementById('mapSelect').value,
+    agentUuid: document.getElementById('agentSelect').value,
+    abilityId: document.getElementById('abilitySelect').value,
+    side: document.getElementById('sideSelect').value,
+    areaTag: document.getElementById('areaSelect').value || null,
+    actionTags: Array.from(selectedActions),
+    note: document.getElementById('noteInput').value.trim(),
+    sourceUrl: document.getElementById('sourceUrlInput').value.trim() || null,
+    startSec: Number(startSec.toFixed(3)),
+    endSec: Number(endSec.toFixed(3)),
+    aimOffsetSec: Number(aimOff.toFixed(3)),
+    aimFocusX: Number(aimFocusX.toFixed(4)),
+    aimFocusY: Number(aimFocusY.toFixed(4)),
+    targetType,
+    standX: pins.stand ? pins.stand.x : null,
+    standY: pins.stand ? pins.stand.y : null,
+    landX: pins.land ? pins.land.x : null,
+    landY: pins.land ? pins.land.y : null,
+    wallEndX: targetType === 'WALL' && pins.wallEnd ? pins.wallEnd.x : null,
+    wallEndY: targetType === 'WALL' && pins.wallEnd ? pins.wallEnd.y : null,
+  });
+  renderQueue();
+}
+
+function renderQueue() {
+  document.getElementById('queueCount').textContent = queue.length;
+  document.getElementById('exportBtn').disabled = queue.length === 0;
+  const box = document.getElementById('queueList');
+  if (!queue.length) { box.textContent = '尚无待切点位。'; return; }
+  box.innerHTML = '';
+  queue.forEach((it, idx) => {
+    const row = document.createElement('div');
+    row.className = 'queue-item';
+    row.innerHTML = `<span>#${idx + 1} <b>${it.title || it.areaTag || '未命名点位'}</b> · ${it.startSec}s–${it.endSec}s · ${it.targetType}</span>`;
+    const del = document.createElement('button');
+    del.textContent = '移除'; del.onclick = () => { queue.splice(idx, 1); renderQueue(); };
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+
+async function startBatchExport() {
+  const btn = document.getElementById('exportBtn');
+  btn.disabled = true;
+  document.getElementById('qrPanel').style.display = 'none';
+  const res = await fetch('/api/export', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ videoId: currentVideoId, scope: 'PC_BATCH', items: queue })
+  });
+  const data = await res.json();
+  if (!res.ok) { alert(data.error || '提交导出失败'); btn.disabled = false; return; }
+  pollExport(data.jobId);
+}
+
+async function pollExport(jobId) {
+  const res = await fetch(`/api/export/${jobId}`);
+  const job = await res.json();
+  const lines = [`任务 ${jobId} 状态：${job.status} (${job.completed}/${job.total})`];
+  (job.logs || []).forEach(l => {
+    lines.push(`  [${l.ok ? 'OK' : 'FAIL'}] #${l.index} exit=${l.exitCode} size=${(l.clipBytes/1024).toFixed(0)}KB ${(l.warnings||[]).join(';')}`);
+    if (!l.ok && l.stderrTail) lines.push(l.stderrTail);
+  });
+  if (job.error) lines.push('错误：' + job.error);
+  document.getElementById('logBox').textContent = lines.join('\n');
+  if (job.status === 'running') {
+    setTimeout(() => pollExport(jobId), 600);
+  } else {
+    document.getElementById('exportBtn').disabled = false;
+    if (job.status === 'done' && job.downloadPath) {
+      latestDownloadPath = job.downloadPath;
+      document.getElementById('shaText').textContent = `SHA-256: ${job.sha256} · ${(job.zipSizeBytes/1048576).toFixed(2)} MB`;
+      document.getElementById('qrPanel').style.display = 'flex';
+      renderQr();
+    }
+  }
+}
+
+function renderQr() {
+  const ip = document.getElementById('lanIpSelect').value || '127.0.0.1';
+  const fullUrl = `http://${ip}:${snapshot.port}${latestDownloadPath}`;
+  document.getElementById('downloadUrlText').textContent = fullUrl;
+  MiniQR.drawToCanvas(document.getElementById('qrCanvas'), fullUrl);
+}
+
+init();
+</script>
+</body>
+</html>

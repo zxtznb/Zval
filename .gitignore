@@ -1,0 +1,39 @@
+# Android / Gradle
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+.cxx/
+*.apk
+*.aab
+
+# Signing secrets (NEVER commit)
+keystore/
+keystore.properties
+*.jks
+*.keystore
+
+# PC clipper runtime cache & exports
+tools/pc_clipper/exports/
+tools/pc_clipper/clipper_config.json
+
+# Large local media samples
+*.mp4
+*.mov
+*.mkv
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS / temporary working files
+.DS_Store
+Thumbs.db
+.agents/
+shared/.valorant_snapshot_staging/

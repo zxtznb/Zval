@@ -1,0 +1,2806 @@
+[
+  {
+    "uuid": "7eaecc1b-4337-bbf6-6ab9-04b8f06b3319",
+    "displayName": "亚海悬城",
+    "englishName": "Ascent",
+    "minimapRelPath": "images/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319.webp",
+    "callouts": [
+      {
+        "regionName": "树木",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "A树屋",
+        "normX": 0.398182,
+        "normY": 0.294579,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大厅",
+        "normX": 0.602911,
+        "normY": 0.25901,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "A大",
+        "normX": 0.484186,
+        "normY": 0.200729,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "窗口",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "窗口",
+        "normX": 0.241247,
+        "normY": 0.29163,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "A包点",
+        "normX": 0.35006,
+        "normY": 0.142491,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.817395,
+        "normY": 0.569042,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大厅",
+        "normX": 0.716597,
+        "normY": 0.677583,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "B大",
+        "normX": 0.405038,
+        "normY": 0.712099,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "船屋",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "船屋",
+        "normX": 0.27046,
+        "normY": 0.887176,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡底",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡底",
+        "normX": 0.397276,
+        "normY": 0.494686,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "B包点",
+        "normX": 0.285499,
+        "normY": 0.737327,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "窄道",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "窄道",
+        "normX": 0.524987,
+        "normY": 0.411136,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小房间",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "小房间",
+        "normX": 0.454812,
+        "normY": 0.33613,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.13175,
+        "normY": 0.433576,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "花园",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "花园",
+        "normX": 0.2853,
+        "normY": 0.309085,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "市场",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "中路市场",
+        "normX": 0.298472,
+        "normY": 0.497005,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "庭院",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "庭院",
+        "normX": 0.492833,
+        "normY": 0.487653,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "小道",
+        "normX": 0.514277,
+        "normY": 0.617489,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "比萨",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "比萨",
+        "normX": 0.305543,
+        "normY": 0.447132,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "高台",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "高台",
+        "normX": 0.239195,
+        "normY": 0.144149,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡顶",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡顶",
+        "normX": 0.664822,
+        "normY": 0.380467,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "酒庄",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "酒庄",
+        "normX": 0.485646,
+        "normY": 0.05813,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "756da597-416b-c0f2-f47b-afbdf28670bc",
+    "displayName": "天枢云阙",
+    "englishName": "Summit",
+    "minimapRelPath": "images/maps/756da597-416b-c0f2-f47b-afbdf28670bc.webp",
+    "callouts": [
+      {
+        "regionName": "坡底",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡底",
+        "normX": 0.484276,
+        "normY": 0.416391,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡顶",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡顶",
+        "normX": 0.536776,
+        "normY": 0.677016,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大厅",
+        "normX": 0.694276,
+        "normY": 0.740766,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大道",
+        "normX": 0.694276,
+        "normY": 0.566391,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "花园",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "花园",
+        "normX": 0.791776,
+        "normY": 0.403266,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.917401,
+        "normY": 0.403266,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "画架",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "画架",
+        "normX": 0.791776,
+        "normY": 0.264516,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "洞穴",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "洞穴",
+        "normX": 0.956776,
+        "normY": 0.264516,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大堂",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大堂",
+        "normX": 0.692401,
+        "normY": 0.264516,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "小道",
+        "normX": 0.651151,
+        "normY": 0.360141,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大厅",
+        "normX": 0.289276,
+        "normY": 0.594516,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.510526,
+        "normY": 0.073266,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "窗户",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "窗户",
+        "normX": 0.484276,
+        "normY": 0.326391,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "健身房",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "健身房",
+        "normX": 0.279901,
+        "normY": 0.189516,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "奖杯",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "奖杯",
+        "normX": 0.323026,
+        "normY": 0.298266,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "高台",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "高台",
+        "normX": 0.156151,
+        "normY": 0.215766,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "下坡",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "下坡",
+        "normX": 0.053026,
+        "normY": 0.240141,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.150526,
+        "normY": 0.337641,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "小道",
+        "normX": 0.330526,
+        "normY": 0.416391,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "喷泉",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "喷泉",
+        "normX": 0.510526,
+        "normY": 0.553266,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "拐角",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "拐角",
+        "normX": 0.636151,
+        "normY": 0.493266,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "青砖路",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "青砖路",
+        "normX": 0.364919,
+        "normY": 0.606821,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大道",
+        "normX": 0.186151,
+        "normY": 0.491391,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.039901,
+        "normY": 0.896391,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "224b0a95-48b9-f703-1bd8-67aca101a61f",
+    "displayName": "幽邃地窟",
+    "englishName": "Abyss",
+    "minimapRelPath": "images/maps/224b0a95-48b9-f703-1bd8-67aca101a61f.webp",
+    "callouts": [
+      {
+        "regionName": "窄桥",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "窄桥",
+        "normX": 0.469625,
+        "normY": 0.0383,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "小道",
+        "normX": 0.30155,
+        "normY": 0.2732,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大厅",
+        "normX": 0.7754,
+        "normY": 0.23675,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大道",
+        "normX": 0.63365,
+        "normY": 0.1922,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.4838,
+        "normY": 0.1517,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.90095,
+        "normY": 0.42305,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "瞭望台",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "瞭望台",
+        "normX": 0.489875,
+        "normY": 0.254975,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "拐角",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "拐角",
+        "normX": 0.587075,
+        "normY": 0.6377,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "小道",
+        "normX": 0.30965,
+        "normY": 0.662,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大厅",
+        "normX": 0.826025,
+        "normY": 0.79565,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大道",
+        "normX": 0.623525,
+        "normY": 0.86045,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "高台",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "高台",
+        "normX": 0.67415,
+        "normY": 0.902975,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡底",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡底",
+        "normX": 0.546575,
+        "normY": 0.5324,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.404825,
+        "normY": 0.858425,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "天桥",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "天桥",
+        "normX": 0.542525,
+        "normY": 0.4514,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "险路",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "险路",
+        "normX": 0.5567,
+        "normY": 0.97385,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.072725,
+        "normY": 0.42305,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "图书馆",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "图书馆",
+        "normX": 0.4514,
+        "normY": 0.526325,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "密道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "密道",
+        "normX": 0.18815,
+        "normY": 0.194225,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "保安室",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "保安室",
+        "normX": 0.259025,
+        "normY": 0.1031,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡顶",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡顶",
+        "normX": 0.307625,
+        "normY": 0.437225,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "瞭望台",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "瞭望台",
+        "normX": 0.2975,
+        "normY": 0.817925,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "通风口",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "通风口",
+        "normX": 0.473675,
+        "normY": 0.3623,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "2fb9a4fd-47b8-4e7d-a969-74b4046ebd53",
+    "displayName": "微风岛屿",
+    "englishName": "Breeze",
+    "minimapRelPath": "images/maps/2fb9a4fd-47b8-4e7d-a969-74b4046ebd53.webp",
+    "callouts": [
+      {
+        "regionName": "大堂",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "大堂",
+        "normX": 0.639496,
+        "normY": 0.535118,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "桥",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "桥",
+        "normX": 0.711873,
+        "normY": 0.245078,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.711873,
+        "normY": 0.210078,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "拱门",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "拱门",
+        "normX": 0.374123,
+        "normY": 0.175078,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "木门",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "木门",
+        "normX": 0.643623,
+        "normY": 0.495328,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "柱子",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "柱子",
+        "normX": 0.498373,
+        "normY": 0.540828,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡顶",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡顶",
+        "normX": 0.501873,
+        "normY": 0.400828,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "高台",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "高台",
+        "normX": 0.484373,
+        "normY": 0.227578,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "窗口",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "窗口",
+        "normX": 0.172873,
+        "normY": 0.677328,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大道",
+        "normX": 0.153623,
+        "normY": 0.584578,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "拐角",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "拐角",
+        "normX": 0.262123,
+        "normY": 0.505828,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.069623,
+        "normY": 0.381578,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "隧道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "隧道",
+        "normX": 0.363623,
+        "normY": 0.381578,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "坡道",
+        "normX": 0.655873,
+        "normY": 0.322078,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "后房",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "后房",
+        "normX": 0.067873,
+        "normY": 0.304578,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "墙",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "墙",
+        "normX": 0.255123,
+        "normY": 0.234578,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大炮",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "大炮",
+        "normX": 0.335623,
+        "normY": 0.630078,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡底",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡底",
+        "normX": 0.498373,
+        "normY": 0.722828,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大厅",
+        "normX": 0.703123,
+        "normY": 0.920578,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "商店",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "商店",
+        "normX": 0.762623,
+        "normY": 0.682578,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.907873,
+        "normY": 0.495328,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "金字塔",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "金字塔",
+        "normX": 0.846623,
+        "normY": 0.469078,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.433623,
+        "normY": 0.873328,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "92584fbe-486a-b1b2-9faa-39b0f486b498",
+    "displayName": "日落之城",
+    "englishName": "Sunset",
+    "minimapRelPath": "images/maps/92584fbe-486a-b1b2-9faa-39b0f486b498.webp",
+    "callouts": [
+      {
+        "regionName": "奶茶店",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "奶茶店",
+        "normX": 0.1256,
+        "normY": 0.344025,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "红砖路",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "红砖路",
+        "normX": 0.5312,
+        "normY": 0.656025,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "市场",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "市场",
+        "normX": 0.2348,
+        "normY": 0.531225,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.0437,
+        "normY": 0.562425,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大道",
+        "normX": 0.0593,
+        "normY": 0.671625,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大厅",
+        "normX": 0.2972,
+        "normY": 0.780825,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡底",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡底",
+        "normX": 0.34205,
+        "normY": 0.656025,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "庭院",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "庭院",
+        "normX": 0.4064,
+        "normY": 0.562425,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大厅",
+        "normX": 0.656,
+        "normY": 0.656025,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大道",
+        "normX": 0.6716,
+        "normY": 0.546825,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "小道",
+        "normX": 0.734,
+        "normY": 0.344025,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.7496,
+        "normY": 0.437625,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "拐角",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "拐角",
+        "normX": 0.8276,
+        "normY": 0.500025,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "巷道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "巷道",
+        "normX": 0.7808,
+        "normY": 0.250425,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.34485,
+        "normY": 0.218798,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡顶",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡顶",
+        "normX": 0.344,
+        "normY": 0.359625,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.4688,
+        "normY": 0.985575,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "e2ad5c54-4114-a870-9641-8ea21279579a",
+    "displayName": "森寒冬港",
+    "englishName": "Icebox",
+    "minimapRelPath": "images/maps/e2ad5c54-4114-a870-9641-8ea21279579a.webp",
+    "callouts": [
+      {
+        "regionName": "车库",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "车库",
+        "normX": 0.357614,
+        "normY": 0.394687,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "带状区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "带状区",
+        "normX": 0.399014,
+        "normY": 0.823087,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "高台",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "高台",
+        "normX": 0.525014,
+        "normY": 0.783487,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "管道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "管道",
+        "normX": 0.492614,
+        "normY": 0.747487,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "高台",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "高台",
+        "normX": 0.766214,
+        "normY": 0.769087,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "屏幕",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "屏幕",
+        "normX": 0.699614,
+        "normY": 0.671887,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.690614,
+        "normY": 0.765487,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.139814,
+        "normY": 0.587287,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "黄箱",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "黄箱",
+        "normX": 0.458414,
+        "normY": 0.157087,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "后房",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "后房",
+        "normX": 0.767582,
+        "normY": 0.286615,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小房间",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "小房间",
+        "normX": 0.390014,
+        "normY": 0.229087,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "绿箱",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "绿箱",
+        "normX": 0.409814,
+        "normY": 0.337087,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大堂",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大堂",
+        "normX": 0.679814,
+        "normY": 0.283087,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小屋",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "小屋",
+        "normX": 0.777014,
+        "normY": 0.407287,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "厨房",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "厨房",
+        "normX": 0.705277,
+        "normY": 0.464625,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "橙箱",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "橙箱",
+        "normX": 0.582614,
+        "normY": 0.350191,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.645614,
+        "normY": 0.180487,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "雪人",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "雪人",
+        "normX": 0.745357,
+        "normY": 0.142687,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "雪堆",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "雪堆",
+        "normX": 0.640214,
+        "normY": 0.432487,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "管道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "管道",
+        "normX": 0.552014,
+        "normY": 0.470287,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.969614,
+        "normY": 0.574687,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "蓝箱",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "蓝箱",
+        "normX": 0.530414,
+        "normY": 0.508087,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "锅炉",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "锅炉",
+        "normX": 0.670814,
+        "normY": 0.547687,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "平台",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "平台",
+        "normX": 0.588014,
+        "normY": 0.625087,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "栅栏",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "栅栏",
+        "normX": 0.719054,
+        "normY": 0.278551,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "fd267378-4d1d-484f-ff52-77821ed10dc2",
+    "displayName": "深海明珠",
+    "englishName": "Pearl",
+    "minimapRelPath": "images/maps/fd267378-4d1d-484f-ff52-77821ed10dc2.webp",
+    "callouts": [
+      {
+        "regionName": "走廊",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "走廊",
+        "normX": 0.094046,
+        "normY": 0.331358,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "门",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "门",
+        "normX": 0.527053,
+        "normY": 0.549319,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "路口",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "路口",
+        "normX": 0.620872,
+        "normY": 0.444346,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "排水沟",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "排水沟",
+        "normX": 0.620872,
+        "normY": 0.306991,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.510015,
+        "normY": 0.050804,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "花店",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "花店",
+        "normX": 0.676042,
+        "normY": 0.193426,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "隐藏",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "隐藏",
+        "normX": 0.779327,
+        "normY": 0.100281,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "低地",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "低地",
+        "normX": 0.937086,
+        "normY": 0.318485,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.914892,
+        "normY": 0.400136,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "唱片店",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "唱片店",
+        "normX": 0.365788,
+        "normY": 0.21611,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "高地",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "高地",
+        "normX": 0.537019,
+        "normY": 0.754166,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "地道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "地道",
+        "normX": 0.312369,
+        "normY": 0.21611,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "塔楼",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "塔楼",
+        "normX": 0.258064,
+        "normY": 0.250409,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "主门",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "主门",
+        "normX": 0.778819,
+        "normY": 0.419267,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "餐厅",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "餐厅",
+        "normX": 0.699893,
+        "normY": 0.570441,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "小道",
+        "normX": 0.434321,
+        "normY": 0.564754,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "画架",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "画架",
+        "normX": 0.746206,
+        "normY": 0.560184,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "小道",
+        "normX": 0.77552,
+        "normY": 0.44371,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "广场",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "广场",
+        "normX": 0.455119,
+        "normY": 0.701516,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "商店",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "商店",
+        "normX": 0.367369,
+        "normY": 0.853616,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "夜店",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "夜店",
+        "normX": 0.367369,
+        "normY": 0.853616,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "坡道",
+        "normX": 0.184069,
+        "normY": 0.779516,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "主门",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "主门",
+        "normX": 0.139219,
+        "normY": 0.600116,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.258169,
+        "normY": 0.463616,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "屏幕",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "屏幕",
+        "normX": 0.090396,
+        "normY": 0.427702,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.433669,
+        "normY": 0.958916,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba",
+    "displayName": "源工重镇",
+    "englishName": "Bind",
+    "minimapRelPath": "images/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba.webp",
+    "callouts": [
+      {
+        "regionName": "出口",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "出口",
+        "normX": 0.923536,
+        "normY": 0.522092,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "小道",
+        "normX": 0.517527,
+        "normY": 0.591994,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大厅",
+        "normX": 0.763312,
+        "normY": 0.606885,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "短道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "短道",
+        "normX": 0.624375,
+        "normY": 0.496549,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.734143,
+        "normY": 0.33344,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "传送器",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "传送器",
+        "normX": 0.605844,
+        "normY": 0.41106,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.581514,
+        "normY": 0.958029,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "出口",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "出口",
+        "normX": 0.47291,
+        "normY": 0.441203,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大堂",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大堂",
+        "normX": 0.285377,
+        "normY": 0.201635,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "小道",
+        "normX": 0.422291,
+        "normY": 0.592233,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "喷泉",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "喷泉",
+        "normX": 0.258905,
+        "normY": 0.629074,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "长道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "长道",
+        "normX": 0.192686,
+        "normY": 0.515233,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "短道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "短道",
+        "normX": 0.39661,
+        "normY": 0.529542,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.291885,
+        "normY": 0.312188,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "传送器",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "传送器",
+        "normX": 0.150736,
+        "normY": 0.434927,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "窗口",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "窗口",
+        "normX": 0.322686,
+        "normY": 0.446786,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "澡堂",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "澡堂",
+        "normX": 0.839471,
+        "normY": 0.43028,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "洞",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "洞",
+        "normX": 0.592101,
+        "normY": 0.736263,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小房间",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "小房间",
+        "normX": 0.58726,
+        "normY": 0.459861,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.516898,
+        "normY": 0.103693,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "拐角",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "拐角",
+        "normX": 0.158316,
+        "normY": 0.306005,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "花园",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "花园",
+        "normX": 0.246651,
+        "normY": 0.428064,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "灯",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "灯",
+        "normX": 0.581655,
+        "normY": 0.339247,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "塔楼",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "塔楼",
+        "normX": 0.72779,
+        "normY": 0.208084,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "1c18ab1f-420d-0d8b-71d0-77ad3c439115",
+    "displayName": "盐海矿镇",
+    "englishName": "Corrode",
+    "minimapRelPath": "images/maps/1c18ab1f-420d-0d8b-71d0-77ad3c439115.webp",
+    "callouts": [
+      {
+        "regionName": "吊车",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "吊车",
+        "normX": 0.243008,
+        "normY": 0.203473,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "拐角",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "拐角",
+        "normX": 0.380943,
+        "normY": 0.10917,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "小道",
+        "normX": 0.452692,
+        "normY": 0.37517,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大厅",
+        "normX": 0.708193,
+        "normY": 0.19667,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大道",
+        "normX": 0.611943,
+        "normY": 0.08467,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "死角",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "死角",
+        "normX": 0.470193,
+        "normY": 0.10917,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.398443,
+        "normY": 0.25792,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.923408,
+        "normY": 0.50175,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "庭院",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "庭院",
+        "normX": 0.470193,
+        "normY": 0.19667,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "拱门",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "拱门",
+        "normX": 0.218192,
+        "normY": 0.716899,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "拐角",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "拐角",
+        "normX": 0.321442,
+        "normY": 0.891421,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "小道",
+        "normX": 0.398442,
+        "normY": 0.59042,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大厅",
+        "normX": 0.720442,
+        "normY": 0.616671,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大道",
+        "normX": 0.578692,
+        "normY": 0.690171,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡底",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡底",
+        "normX": 0.538442,
+        "normY": 0.490671,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.443942,
+        "normY": 0.690171,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "高台",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "高台",
+        "normX": 0.321442,
+        "normY": 0.746171,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.123693,
+        "normY": 0.49942,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "台阶",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "台阶",
+        "normX": 0.422942,
+        "normY": 0.49067,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "窗口",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "窗口",
+        "normX": 0.309192,
+        "normY": 0.49067,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡顶",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡顶",
+        "normX": 0.398442,
+        "normY": 0.49067,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "2fe4ed3a-450a-948b-6d6b-e89a78e680a9",
+    "displayName": "莲华古城",
+    "englishName": "Lotus",
+    "minimapRelPath": "images/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9.webp",
+    "callouts": [
+      {
+        "regionName": "高地",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "高地",
+        "normX": 0.818071,
+        "normY": 0.25101,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "下坡",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "下坡",
+        "normX": 0.893477,
+        "normY": 0.232573,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.854915,
+        "normY": 0.360793,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "小屋",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "小屋",
+        "normX": 0.854915,
+        "normY": 0.347695,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "树",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "树",
+        "normX": 0.854915,
+        "normY": 0.474986,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "通道门",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "通道门",
+        "normX": 0.829471,
+        "normY": 0.513922,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大道",
+        "normX": 0.754292,
+        "normY": 0.536994,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "碎石",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "碎石",
+        "normX": 0.808899,
+        "normY": 0.600875,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "树根",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "树根",
+        "normX": 0.691968,
+        "normY": 0.600875,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大厅",
+        "normX": 0.665546,
+        "normY": 0.724364,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "大厅",
+        "normX": 0.341275,
+        "normY": 0.816695,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "柱子",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "柱子",
+        "normX": 0.502898,
+        "normY": 0.661045,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大道",
+        "normX": 0.451342,
+        "normY": 0.56662,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "通道门",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "通道门",
+        "normX": 0.328587,
+        "normY": 0.570808,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.502898,
+        "normY": 0.459254,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "小道",
+        "normX": 0.6051,
+        "normY": 0.484955,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "上层",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "上层",
+        "normX": 0.564039,
+        "normY": 0.36458,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "瀑布",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "瀑布",
+        "normX": 0.3112,
+        "normY": 0.433926,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "小道",
+        "normX": 0.355581,
+        "normY": 0.377456,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "台阶",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "台阶",
+        "normX": 0.732776,
+        "normY": 0.323185,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "土丘",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "土丘",
+        "normX": 0.341275,
+        "normY": 0.639564,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "大道",
+        "normX": 0.228121,
+        "normY": 0.535341,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "弯道",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "弯道",
+        "normX": 0.074525,
+        "normY": 0.51041,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "部署区",
+        "normX": 0.147646,
+        "normY": 0.437032,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "走廊",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "走廊",
+        "normX": 0.147646,
+        "normY": 0.348804,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "碎石路",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "碎石路",
+        "normX": 0.328624,
+        "normY": 0.274297,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.577032,
+        "normY": 0.220305,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.510754,
+        "normY": 0.816859,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "b529448b-4d60-346e-e89e-00a4c527a405",
+    "displayName": "裂变峡谷",
+    "englishName": "Fracture",
+    "minimapRelPath": "images/maps/b529448b-4d60-346e-e89e-00a4c527a405.webp",
+    "callouts": [
+      {
+        "regionName": "桥",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "桥",
+        "normX": 0.497984,
+        "normY": 0.125974,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "长椅",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "长椅",
+        "normX": 0.330986,
+        "normY": 0.260992,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "拱廊",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "拱廊",
+        "normX": 0.23099,
+        "normY": 0.361768,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "塔楼",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "塔楼",
+        "normX": 0.120074,
+        "normY": 0.441796,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.093476,
+        "normY": 0.518002,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "发电机",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "发电机",
+        "normX": 0.293312,
+        "normY": 0.50365,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "小道",
+        "normX": 0.343154,
+        "normY": 0.438442,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "餐厅",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "餐厅",
+        "normX": 0.312188,
+        "normY": 0.601228,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "小道",
+        "normX": 0.658508,
+        "normY": 0.486802,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.504146,
+        "normY": 0.441718,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大道",
+        "normX": 0.140198,
+        "normY": 0.69046,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "树木",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "树木",
+        "normX": 0.23645,
+        "normY": 0.768616,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "隧道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "隧道",
+        "normX": 0.240428,
+        "normY": 0.57853,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大堂",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大堂",
+        "normX": 0.71745,
+        "normY": 0.760929,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "门",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "门",
+        "normX": 0.708308,
+        "normY": 0.702873,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "绳索",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "绳索",
+        "normX": 0.639058,
+        "normY": 0.638057,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大道",
+        "normX": 0.826127,
+        "normY": 0.69734,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.820107,
+        "normY": 0.522077,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "下坡",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "下坡",
+        "normX": 0.777393,
+        "normY": 0.429955,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "卫星天线",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "卫星天线",
+        "normX": 0.665506,
+        "normY": 0.274746,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大门",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大门",
+        "normX": 0.679022,
+        "normY": 0.14485,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.482973,
+        "normY": 0.816933,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "2bee0dc9-4ffe-519b-1cbd-7fbe763a6047",
+    "displayName": "隐世修所",
+    "englishName": "Haven",
+    "minimapRelPath": "images/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047.webp",
+    "callouts": [
+      {
+        "regionName": "花园",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "花园",
+        "normX": 0.74218,
+        "normY": 0.410208,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "小道",
+        "normX": 0.289774,
+        "normY": 0.324396,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大厅",
+        "normX": 0.623919,
+        "normY": 0.384838,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "长道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "长道",
+        "normX": 0.575864,
+        "normY": 0.177001,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "下水道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "下水道",
+        "normX": 0.499771,
+        "normY": 0.383762,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.401522,
+        "normY": 0.16953,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.895241,
+        "normY": 0.512096,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "后房",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "后房",
+        "normX": 0.293592,
+        "normY": 0.495266,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.4011,
+        "normY": 0.501375,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "小道",
+        "normX": 0.343119,
+        "normY": 0.64931,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "大厅",
+        "normX": 0.664424,
+        "normY": 0.765892,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "长道",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "长道",
+        "normX": 0.644135,
+        "normY": 0.894489,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "车库",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "车库",
+        "normX": 0.493481,
+        "normY": 0.629222,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "窗口",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "窗口",
+        "normX": 0.418957,
+        "normY": 0.643488,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "部署区",
+        "normX": 0.417658,
+        "normY": 0.821088,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "小房间",
+        "superRegion": "ECalloutSuperRegion::C",
+        "superRegionName": "C区",
+        "displayLabel": "小房间",
+        "normX": 0.60133,
+        "normY": 0.801711,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.139847,
+        "normY": 0.421755,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "门",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "门",
+        "normX": 0.623731,
+        "normY": 0.631394,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "庭院",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "庭院",
+        "normX": 0.589998,
+        "normY": 0.506068,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "窗口",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "窗口",
+        "normX": 0.675857,
+        "normY": 0.496461,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "塔楼",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "塔楼",
+        "normX": 0.308011,
+        "normY": 0.138623,
+        "isSiteAnchor": false
+      }
+    ]
+  },
+  {
+    "uuid": "d960549e-485c-e861-8d71-aa9d1aed12a2",
+    "displayName": "霓虹町",
+    "englishName": "Split",
+    "minimapRelPath": "images/maps/d960549e-485c-e861-8d71-aa9d1aed12a2.webp",
+    "callouts": [
+      {
+        "regionName": "后房",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "后房",
+        "normX": 0.229261,
+        "normY": 0.124664,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大厅",
+        "normX": 0.650484,
+        "normY": 0.166069,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "大道",
+        "normX": 0.491747,
+        "normY": 0.20774,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "高台",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "高台",
+        "normX": 0.35403,
+        "normY": 0.273669,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "坡道",
+        "normX": 0.471688,
+        "normY": 0.359838,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "屏幕",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "屏幕",
+        "normX": 0.150436,
+        "normY": 0.256978,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "下水道",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "下水道",
+        "normX": 0.657542,
+        "normY": 0.318295,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "部署区",
+        "normX": 0.31482,
+        "normY": 0.183663,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "塔楼",
+        "superRegion": "ECalloutSuperRegion::A",
+        "superRegionName": "A区",
+        "displayLabel": "塔楼",
+        "normX": 0.315826,
+        "normY": 0.335908,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::AttackerSide",
+        "superRegionName": "攻方",
+        "displayLabel": "重生点",
+        "normX": 0.846836,
+        "normY": 0.549224,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小巷",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "小巷",
+        "normX": 0.213017,
+        "normY": 0.787902,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "后房",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "后房",
+        "normX": 0.263642,
+        "normY": 0.939938,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "小道",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "小道",
+        "normX": 0.657345,
+        "normY": 0.699736,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "车库",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "车库",
+        "normX": 0.542042,
+        "normY": 0.868459,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "高台",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "高台",
+        "normX": 0.36868,
+        "normY": 0.747275,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "部署区",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "部署区",
+        "normX": 0.353536,
+        "normY": 0.866623,
+        "isSiteAnchor": true
+      },
+      {
+        "regionName": "台阶",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "台阶",
+        "normX": 0.314832,
+        "normY": 0.614782,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "塔楼",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "塔楼",
+        "normX": 0.429553,
+        "normY": 0.684404,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "大厅",
+        "superRegion": "ECalloutSuperRegion::B",
+        "superRegionName": "B区",
+        "displayLabel": "大厅",
+        "normX": 0.687465,
+        "normY": 0.796766,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "重生点",
+        "superRegion": "ECalloutSuperRegion::DefenderSide",
+        "superRegionName": "守方",
+        "displayLabel": "重生点",
+        "normX": 0.14292,
+        "normY": 0.530474,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡底",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡底",
+        "normX": 0.61603,
+        "normY": 0.547611,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "邮箱",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "邮箱",
+        "normX": 0.467114,
+        "normY": 0.607462,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "坡顶",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "坡顶",
+        "normX": 0.483627,
+        "normY": 0.539865,
+        "isSiteAnchor": false
+      },
+      {
+        "regionName": "通风口",
+        "superRegion": "ECalloutSuperRegion::Mid",
+        "superRegionName": "中区",
+        "displayLabel": "通风口",
+        "normX": 0.425783,
+        "normY": 0.451475,
+        "isSiteAnchor": false
+      }
+    ]
+  }
+]

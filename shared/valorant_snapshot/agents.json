@@ -1,0 +1,1522 @@
+[
+  {
+    "uuid": "601dbbe7-43ce-be57-2a40-4abd24953621",
+    "displayName": "K/O",
+    "englishName": "KAY/O",
+    "iconRelPath": "images/agents/601dbbe7-43ce-be57-2a40-4abd24953621.webp",
+    "abilities": [
+      {
+        "id": "601dbbe7-43ce-be57-2a40-4abd24953621_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "碎片溢出",
+        "iconRelPath": "images/abilities/601dbbe7-43ce-be57-2a40-4abd24953621_Grenade.webp"
+      },
+      {
+        "id": "601dbbe7-43ce-be57-2a40-4abd24953621_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "闪存过载",
+        "iconRelPath": "images/abilities/601dbbe7-43ce-be57-2a40-4abd24953621_Ability1.webp"
+      },
+      {
+        "id": "601dbbe7-43ce-be57-2a40-4abd24953621_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "零点嗅探",
+        "iconRelPath": "images/abilities/601dbbe7-43ce-be57-2a40-4abd24953621_Ability2.webp"
+      },
+      {
+        "id": "601dbbe7-43ce-be57-2a40-4abd24953621_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "无效命令",
+        "iconRelPath": "images/abilities/601dbbe7-43ce-be57-2a40-4abd24953621_Ultimate.webp"
+      },
+      {
+        "id": "601dbbe7-43ce-be57-2a40-4abd24953621_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "eb93336a-449b-9c1b-0a54-a891f7921d69",
+    "displayName": "不死鸟",
+    "englishName": "Phoenix",
+    "iconRelPath": "images/agents/eb93336a-449b-9c1b-0a54-a891f7921d69.webp",
+    "abilities": [
+      {
+        "id": "eb93336a-449b-9c1b-0a54-a891f7921d69_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "火冒三丈",
+        "iconRelPath": "images/abilities/eb93336a-449b-9c1b-0a54-a891f7921d69_Grenade.webp"
+      },
+      {
+        "id": "eb93336a-449b-9c1b-0a54-a891f7921d69_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "火热手感",
+        "iconRelPath": "images/abilities/eb93336a-449b-9c1b-0a54-a891f7921d69_Ability1.webp"
+      },
+      {
+        "id": "eb93336a-449b-9c1b-0a54-a891f7921d69_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "闪光曲球",
+        "iconRelPath": "images/abilities/eb93336a-449b-9c1b-0a54-a891f7921d69_Ability2.webp"
+      },
+      {
+        "id": "eb93336a-449b-9c1b-0a54-a891f7921d69_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "再火一回",
+        "iconRelPath": "images/abilities/eb93336a-449b-9c1b-0a54-a891f7921d69_Ultimate.webp"
+      },
+      {
+        "id": "eb93336a-449b-9c1b-0a54-a891f7921d69_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      },
+      {
+        "id": "eb93336a-449b-9c1b-0a54-a891f7921d69_Passive",
+        "slot": "Passive",
+        "sortOrder": 5,
+        "keyHint": null,
+        "displayName": "心火不熄",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c",
+    "displayName": "壹决",
+    "englishName": "Iso",
+    "iconRelPath": "images/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c.webp",
+    "abilities": [
+      {
+        "id": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "绝对屏障",
+        "iconRelPath": "images/abilities/0e38b510-41a8-5780-5e8f-568b2a4f2d6c_Grenade.webp"
+      },
+      {
+        "id": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "稳态剥离",
+        "iconRelPath": "images/abilities/0e38b510-41a8-5780-5e8f-568b2a4f2d6c_Ability1.webp"
+      },
+      {
+        "id": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "战斗心流",
+        "iconRelPath": "images/abilities/0e38b510-41a8-5780-5e8f-568b2a4f2d6c_Ability2.webp"
+      },
+      {
+        "id": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "决斗通牒",
+        "iconRelPath": "images/abilities/0e38b510-41a8-5780-5e8f-568b2a4f2d6c_Ultimate.webp"
+      },
+      {
+        "id": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      },
+      {
+        "id": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c_Passive",
+        "slot": "Passive",
+        "sortOrder": 5,
+        "keyHint": null,
+        "displayName": "战斗心流",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "7f94d92c-4234-0a36-9646-3a87eb8b5c89",
+    "displayName": "夜露",
+    "englishName": "Yoru",
+    "iconRelPath": "images/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89.webp",
+    "abilities": [
+      {
+        "id": "7f94d92c-4234-0a36-9646-3a87eb8b5c89_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "出其不意",
+        "iconRelPath": "images/abilities/7f94d92c-4234-0a36-9646-3a87eb8b5c89_Grenade.webp"
+      },
+      {
+        "id": "7f94d92c-4234-0a36-9646-3a87eb8b5c89_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "攻其不备",
+        "iconRelPath": "images/abilities/7f94d92c-4234-0a36-9646-3a87eb8b5c89_Ability1.webp"
+      },
+      {
+        "id": "7f94d92c-4234-0a36-9646-3a87eb8b5c89_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "不请自来",
+        "iconRelPath": "images/abilities/7f94d92c-4234-0a36-9646-3a87eb8b5c89_Ability2.webp"
+      },
+      {
+        "id": "7f94d92c-4234-0a36-9646-3a87eb8b5c89_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "神鬼不觉",
+        "iconRelPath": "images/abilities/7f94d92c-4234-0a36-9646-3a87eb8b5c89_Ultimate.webp"
+      },
+      {
+        "id": "7f94d92c-4234-0a36-9646-3a87eb8b5c89_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "1e58de9c-4950-5125-93e9-a0aee9f98746",
+    "displayName": "奇乐",
+    "englishName": "Killjoy",
+    "iconRelPath": "images/agents/1e58de9c-4950-5125-93e9-a0aee9f98746.webp",
+    "abilities": [
+      {
+        "id": "1e58de9c-4950-5125-93e9-a0aee9f98746_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "纳米蜂群",
+        "iconRelPath": "images/abilities/1e58de9c-4950-5125-93e9-a0aee9f98746_Grenade.webp"
+      },
+      {
+        "id": "1e58de9c-4950-5125-93e9-a0aee9f98746_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "自动哨兵",
+        "iconRelPath": "images/abilities/1e58de9c-4950-5125-93e9-a0aee9f98746_Ability1.webp"
+      },
+      {
+        "id": "1e58de9c-4950-5125-93e9-a0aee9f98746_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "哨戒炮台",
+        "iconRelPath": "images/abilities/1e58de9c-4950-5125-93e9-a0aee9f98746_Ability2.webp"
+      },
+      {
+        "id": "1e58de9c-4950-5125-93e9-a0aee9f98746_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "全面封锁",
+        "iconRelPath": "images/abilities/1e58de9c-4950-5125-93e9-a0aee9f98746_Ultimate.webp"
+      },
+      {
+        "id": "1e58de9c-4950-5125-93e9-a0aee9f98746_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7",
+    "displayName": "尚勃勒",
+    "englishName": "Chamber",
+    "iconRelPath": "images/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7.webp",
+    "abilities": [
+      {
+        "id": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "贵宾限行",
+        "iconRelPath": "images/abilities/22697a3d-45bf-8dd7-4fec-84a9e28c69d7_Grenade.webp"
+      },
+      {
+        "id": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "金牌猎头",
+        "iconRelPath": "images/abilities/22697a3d-45bf-8dd7-4fec-84a9e28c69d7_Ability1.webp"
+      },
+      {
+        "id": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "闪转自如",
+        "iconRelPath": "images/abilities/22697a3d-45bf-8dd7-4fec-84a9e28c69d7_Ability2.webp"
+      },
+      {
+        "id": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "孤高火力",
+        "iconRelPath": "images/abilities/22697a3d-45bf-8dd7-4fec-84a9e28c69d7_Ultimate.webp"
+      },
+      {
+        "id": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "df1cb487-4902-002e-5c17-d28e83e78588",
+    "displayName": "幻棱",
+    "englishName": "Waylay",
+    "iconRelPath": "images/agents/df1cb487-4902-002e-5c17-d28e83e78588.webp",
+    "abilities": [
+      {
+        "id": "df1cb487-4902-002e-5c17-d28e83e78588_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "光棱闪爆",
+        "iconRelPath": "images/abilities/df1cb487-4902-002e-5c17-d28e83e78588_Grenade.webp"
+      },
+      {
+        "id": "df1cb487-4902-002e-5c17-d28e83e78588_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "光速飞跃",
+        "iconRelPath": "images/abilities/df1cb487-4902-002e-5c17-d28e83e78588_Ability1.webp"
+      },
+      {
+        "id": "df1cb487-4902-002e-5c17-d28e83e78588_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "溯流回光",
+        "iconRelPath": "images/abilities/df1cb487-4902-002e-5c17-d28e83e78588_Ability2.webp"
+      },
+      {
+        "id": "df1cb487-4902-002e-5c17-d28e83e78588_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "时光修罗场",
+        "iconRelPath": "images/abilities/df1cb487-4902-002e-5c17-d28e83e78588_Ultimate.webp"
+      },
+      {
+        "id": "df1cb487-4902-002e-5c17-d28e83e78588_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "8e253930-4c05-31dd-1b6c-968525494517",
+    "displayName": "幽影",
+    "englishName": "Omen",
+    "iconRelPath": "images/agents/8e253930-4c05-31dd-1b6c-968525494517.webp",
+    "abilities": [
+      {
+        "id": "8e253930-4c05-31dd-1b6c-968525494517_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "践影",
+        "iconRelPath": "images/abilities/8e253930-4c05-31dd-1b6c-968525494517_Grenade.webp"
+      },
+      {
+        "id": "8e253930-4c05-31dd-1b6c-968525494517_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "暗魇",
+        "iconRelPath": "images/abilities/8e253930-4c05-31dd-1b6c-968525494517_Ability1.webp"
+      },
+      {
+        "id": "8e253930-4c05-31dd-1b6c-968525494517_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "黑瘴",
+        "iconRelPath": "images/abilities/8e253930-4c05-31dd-1b6c-968525494517_Ability2.webp"
+      },
+      {
+        "id": "8e253930-4c05-31dd-1b6c-968525494517_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "离魂",
+        "iconRelPath": "images/abilities/8e253930-4c05-31dd-1b6c-968525494517_Ultimate.webp"
+      },
+      {
+        "id": "8e253930-4c05-31dd-1b6c-968525494517_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "add6443a-41bd-e414-f6ad-e58d267f4e95",
+    "displayName": "捷风",
+    "englishName": "Jett",
+    "iconRelPath": "images/agents/add6443a-41bd-e414-f6ad-e58d267f4e95.webp",
+    "abilities": [
+      {
+        "id": "add6443a-41bd-e414-f6ad-e58d267f4e95_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "瞬云",
+        "iconRelPath": "images/abilities/add6443a-41bd-e414-f6ad-e58d267f4e95_Grenade.webp"
+      },
+      {
+        "id": "add6443a-41bd-e414-f6ad-e58d267f4e95_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "凌空",
+        "iconRelPath": "images/abilities/add6443a-41bd-e414-f6ad-e58d267f4e95_Ability1.webp"
+      },
+      {
+        "id": "add6443a-41bd-e414-f6ad-e58d267f4e95_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "逐风",
+        "iconRelPath": "images/abilities/add6443a-41bd-e414-f6ad-e58d267f4e95_Ability2.webp"
+      },
+      {
+        "id": "add6443a-41bd-e414-f6ad-e58d267f4e95_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "飓刃",
+        "iconRelPath": "images/abilities/add6443a-41bd-e414-f6ad-e58d267f4e95_Ultimate.webp"
+      },
+      {
+        "id": "add6443a-41bd-e414-f6ad-e58d267f4e95_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      },
+      {
+        "id": "add6443a-41bd-e414-f6ad-e58d267f4e95_Passive",
+        "slot": "Passive",
+        "sortOrder": 5,
+        "keyHint": null,
+        "displayName": "飘移",
+        "iconRelPath": "images/abilities/add6443a-41bd-e414-f6ad-e58d267f4e95_Passive.webp"
+      }
+    ]
+  },
+  {
+    "uuid": "6f2a04ca-43e0-be17-7f36-b3908627744d",
+    "displayName": "斯凯",
+    "englishName": "Skye",
+    "iconRelPath": "images/agents/6f2a04ca-43e0-be17-7f36-b3908627744d.webp",
+    "abilities": [
+      {
+        "id": "6f2a04ca-43e0-be17-7f36-b3908627744d_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "愈生之息",
+        "iconRelPath": "images/abilities/6f2a04ca-43e0-be17-7f36-b3908627744d_Grenade.webp"
+      },
+      {
+        "id": "6f2a04ca-43e0-be17-7f36-b3908627744d_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "辟林之虎",
+        "iconRelPath": "images/abilities/6f2a04ca-43e0-be17-7f36-b3908627744d_Ability1.webp"
+      },
+      {
+        "id": "6f2a04ca-43e0-be17-7f36-b3908627744d_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "引路之隼",
+        "iconRelPath": "images/abilities/6f2a04ca-43e0-be17-7f36-b3908627744d_Ability2.webp"
+      },
+      {
+        "id": "6f2a04ca-43e0-be17-7f36-b3908627744d_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "追猎之灵",
+        "iconRelPath": "images/abilities/6f2a04ca-43e0-be17-7f36-b3908627744d_Ultimate.webp"
+      },
+      {
+        "id": "6f2a04ca-43e0-be17-7f36-b3908627744d_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf",
+    "displayName": "星礈",
+    "englishName": "Astra",
+    "iconRelPath": "images/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf.webp",
+    "abilities": [
+      {
+        "id": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "重力之阱",
+        "iconRelPath": "images/abilities/41fb69c1-4189-7b37-f117-bcaf1e96f1bf_Grenade.webp"
+      },
+      {
+        "id": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "新星脉冲",
+        "iconRelPath": "images/abilities/41fb69c1-4189-7b37-f117-bcaf1e96f1bf_Ability1.webp"
+      },
+      {
+        "id": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "星云",
+        "iconRelPath": "images/abilities/41fb69c1-4189-7b37-f117-bcaf1e96f1bf_Ability2.webp"
+      },
+      {
+        "id": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "宇宙分裂",
+        "iconRelPath": "images/abilities/41fb69c1-4189-7b37-f117-bcaf1e96f1bf_Ultimate.webp"
+      },
+      {
+        "id": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      },
+      {
+        "id": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf_Passive",
+        "slot": "Passive",
+        "sortOrder": 5,
+        "keyHint": null,
+        "displayName": "星界形态",
+        "iconRelPath": "images/abilities/41fb69c1-4189-7b37-f117-bcaf1e96f1bf_Passive.webp"
+      }
+    ]
+  },
+  {
+    "uuid": "1dbf2edd-4729-0984-3115-daa5eed44993",
+    "displayName": "暮蝶",
+    "englishName": "Clove",
+    "iconRelPath": "images/agents/1dbf2edd-4729-0984-3115-daa5eed44993.webp",
+    "abilities": [
+      {
+        "id": "1dbf2edd-4729-0984-3115-daa5eed44993_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "虹吸",
+        "iconRelPath": "images/abilities/1dbf2edd-4729-0984-3115-daa5eed44993_Grenade.webp"
+      },
+      {
+        "id": "1dbf2edd-4729-0984-3115-daa5eed44993_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "整蛊",
+        "iconRelPath": "images/abilities/1dbf2edd-4729-0984-3115-daa5eed44993_Ability1.webp"
+      },
+      {
+        "id": "1dbf2edd-4729-0984-3115-daa5eed44993_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "霞染",
+        "iconRelPath": "images/abilities/1dbf2edd-4729-0984-3115-daa5eed44993_Ability2.webp"
+      },
+      {
+        "id": "1dbf2edd-4729-0984-3115-daa5eed44993_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "化蝶",
+        "iconRelPath": "images/abilities/1dbf2edd-4729-0984-3115-daa5eed44993_Ultimate.webp"
+      },
+      {
+        "id": "1dbf2edd-4729-0984-3115-daa5eed44993_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "95b78ed7-4637-86d9-7e41-71ba8c293152",
+    "displayName": "海神",
+    "englishName": "Harbor",
+    "iconRelPath": "images/agents/95b78ed7-4637-86d9-7e41-71ba8c293152.webp",
+    "abilities": [
+      {
+        "id": "95b78ed7-4637-86d9-7e41-71ba8c293152_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "乱涌",
+        "iconRelPath": "images/abilities/95b78ed7-4637-86d9-7e41-71ba8c293152_Grenade.webp"
+      },
+      {
+        "id": "95b78ed7-4637-86d9-7e41-71ba8c293152_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "狂潮",
+        "iconRelPath": "images/abilities/95b78ed7-4637-86d9-7e41-71ba8c293152_Ability1.webp"
+      },
+      {
+        "id": "95b78ed7-4637-86d9-7e41-71ba8c293152_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "海盾",
+        "iconRelPath": "images/abilities/95b78ed7-4637-86d9-7e41-71ba8c293152_Ability2.webp"
+      },
+      {
+        "id": "95b78ed7-4637-86d9-7e41-71ba8c293152_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "怒涛",
+        "iconRelPath": "images/abilities/95b78ed7-4637-86d9-7e41-71ba8c293152_Ultimate.webp"
+      },
+      {
+        "id": "95b78ed7-4637-86d9-7e41-71ba8c293152_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417",
+    "displayName": "炼狱",
+    "englishName": "Brimstone",
+    "iconRelPath": "images/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417.webp",
+    "abilities": [
+      {
+        "id": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "振奋信标",
+        "iconRelPath": "images/abilities/9f0d8ba9-4140-b941-57d3-a7ad57c6b417_Grenade.webp"
+      },
+      {
+        "id": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "燃烧榴弹",
+        "iconRelPath": "images/abilities/9f0d8ba9-4140-b941-57d3-a7ad57c6b417_Ability1.webp"
+      },
+      {
+        "id": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "空投烟幕",
+        "iconRelPath": "images/abilities/9f0d8ba9-4140-b941-57d3-a7ad57c6b417_Ability2.webp"
+      },
+      {
+        "id": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "天基光束",
+        "iconRelPath": "images/abilities/9f0d8ba9-4140-b941-57d3-a7ad57c6b417_Ultimate.webp"
+      },
+      {
+        "id": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "320b2a48-4d9b-a075-30f1-1f93a9b638fa",
+    "displayName": "猎枭",
+    "englishName": "Sova",
+    "iconRelPath": "images/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa.webp",
+    "abilities": [
+      {
+        "id": "320b2a48-4d9b-a075-30f1-1f93a9b638fa_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "枭型无人机",
+        "iconRelPath": "images/abilities/320b2a48-4d9b-a075-30f1-1f93a9b638fa_Grenade.webp"
+      },
+      {
+        "id": "320b2a48-4d9b-a075-30f1-1f93a9b638fa_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "雷击箭",
+        "iconRelPath": "images/abilities/320b2a48-4d9b-a075-30f1-1f93a9b638fa_Ability1.webp"
+      },
+      {
+        "id": "320b2a48-4d9b-a075-30f1-1f93a9b638fa_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "寻敌箭",
+        "iconRelPath": "images/abilities/320b2a48-4d9b-a075-30f1-1f93a9b638fa_Ability2.webp"
+      },
+      {
+        "id": "320b2a48-4d9b-a075-30f1-1f93a9b638fa_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "狂猎之怒",
+        "iconRelPath": "images/abilities/320b2a48-4d9b-a075-30f1-1f93a9b638fa_Ultimate.webp"
+      },
+      {
+        "id": "320b2a48-4d9b-a075-30f1-1f93a9b638fa_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "e370fa57-4757-3604-3648-499e1f642d3f",
+    "displayName": "盖可",
+    "englishName": "Gekko",
+    "iconRelPath": "images/agents/e370fa57-4757-3604-3648-499e1f642d3f.webp",
+    "abilities": [
+      {
+        "id": "e370fa57-4757-3604-3648-499e1f642d3f_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "嗨爆全场",
+        "iconRelPath": "images/abilities/e370fa57-4757-3604-3648-499e1f642d3f_Grenade.webp"
+      },
+      {
+        "id": "e370fa57-4757-3604-3648-499e1f642d3f_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "顽皮搭档",
+        "iconRelPath": "images/abilities/e370fa57-4757-3604-3648-499e1f642d3f_Ability1.webp"
+      },
+      {
+        "id": "e370fa57-4757-3604-3648-499e1f642d3f_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "炫晕光波",
+        "iconRelPath": "images/abilities/e370fa57-4757-3604-3648-499e1f642d3f_Ability2.webp"
+      },
+      {
+        "id": "e370fa57-4757-3604-3648-499e1f642d3f_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "无敌超鲨",
+        "iconRelPath": "images/abilities/e370fa57-4757-3604-3648-499e1f642d3f_Ultimate.webp"
+      },
+      {
+        "id": "e370fa57-4757-3604-3648-499e1f642d3f_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      },
+      {
+        "id": "e370fa57-4757-3604-3648-499e1f642d3f_Passive",
+        "slot": "Passive",
+        "sortOrder": 5,
+        "keyHint": null,
+        "displayName": "球体回收",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "92eeef5d-43b5-1d4a-8d03-b3927a09034b",
+    "displayName": "禁灭",
+    "englishName": "Veto",
+    "iconRelPath": "images/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b.webp",
+    "abilities": [
+      {
+        "id": "92eeef5d-43b5-1d4a-8d03-b3927a09034b_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "涡流折跃",
+        "iconRelPath": "images/abilities/92eeef5d-43b5-1d4a-8d03-b3927a09034b_Grenade.webp"
+      },
+      {
+        "id": "92eeef5d-43b5-1d4a-8d03-b3927a09034b_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "裂变残片",
+        "iconRelPath": "images/abilities/92eeef5d-43b5-1d4a-8d03-b3927a09034b_Ability1.webp"
+      },
+      {
+        "id": "92eeef5d-43b5-1d4a-8d03-b3927a09034b_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "噬源体",
+        "iconRelPath": "images/abilities/92eeef5d-43b5-1d4a-8d03-b3927a09034b_Ability2.webp"
+      },
+      {
+        "id": "92eeef5d-43b5-1d4a-8d03-b3927a09034b_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "完全进化",
+        "iconRelPath": "images/abilities/92eeef5d-43b5-1d4a-8d03-b3927a09034b_Ultimate.webp"
+      },
+      {
+        "id": "92eeef5d-43b5-1d4a-8d03-b3927a09034b_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "efba5359-4016-a1e5-7626-b1ae76895940",
+    "displayName": "维斯",
+    "englishName": "Vyse",
+    "iconRelPath": "images/agents/efba5359-4016-a1e5-7626-b1ae76895940.webp",
+    "abilities": [
+      {
+        "id": "efba5359-4016-a1e5-7626-b1ae76895940_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "剃刀藤蔓",
+        "iconRelPath": "images/abilities/efba5359-4016-a1e5-7626-b1ae76895940_Grenade.webp"
+      },
+      {
+        "id": "efba5359-4016-a1e5-7626-b1ae76895940_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "裁断",
+        "iconRelPath": "images/abilities/efba5359-4016-a1e5-7626-b1ae76895940_Ability1.webp"
+      },
+      {
+        "id": "efba5359-4016-a1e5-7626-b1ae76895940_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "弧光玫瑰",
+        "iconRelPath": "images/abilities/efba5359-4016-a1e5-7626-b1ae76895940_Ability2.webp"
+      },
+      {
+        "id": "efba5359-4016-a1e5-7626-b1ae76895940_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "铁棘禁园",
+        "iconRelPath": "images/abilities/efba5359-4016-a1e5-7626-b1ae76895940_Ultimate.webp"
+      },
+      {
+        "id": "efba5359-4016-a1e5-7626-b1ae76895940_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc",
+    "displayName": "芮娜",
+    "englishName": "Reyna",
+    "iconRelPath": "images/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc.webp",
+    "abilities": [
+      {
+        "id": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "睥睨",
+        "iconRelPath": "images/abilities/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc_Grenade.webp"
+      },
+      {
+        "id": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "噬尽",
+        "iconRelPath": "images/abilities/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc_Ability1.webp"
+      },
+      {
+        "id": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "逐散",
+        "iconRelPath": "images/abilities/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc_Ability2.webp"
+      },
+      {
+        "id": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "女皇旨令",
+        "iconRelPath": "images/abilities/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc_Ultimate.webp"
+      },
+      {
+        "id": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      },
+      {
+        "id": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc_Passive",
+        "slot": "Passive",
+        "sortOrder": 5,
+        "keyHint": null,
+        "displayName": "魂息",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "707eab51-4836-f488-046a-cda6bf494859",
+    "displayName": "蝰蛇",
+    "englishName": "Viper",
+    "iconRelPath": "images/agents/707eab51-4836-f488-046a-cda6bf494859.webp",
+    "abilities": [
+      {
+        "id": "707eab51-4836-f488-046a-cda6bf494859_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "蛇吻",
+        "iconRelPath": "images/abilities/707eab51-4836-f488-046a-cda6bf494859_Grenade.webp"
+      },
+      {
+        "id": "707eab51-4836-f488-046a-cda6bf494859_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "瘴云",
+        "iconRelPath": "images/abilities/707eab51-4836-f488-046a-cda6bf494859_Ability1.webp"
+      },
+      {
+        "id": "707eab51-4836-f488-046a-cda6bf494859_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "毒幕",
+        "iconRelPath": "images/abilities/707eab51-4836-f488-046a-cda6bf494859_Ability2.webp"
+      },
+      {
+        "id": "707eab51-4836-f488-046a-cda6bf494859_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "蝰腹",
+        "iconRelPath": "images/abilities/707eab51-4836-f488-046a-cda6bf494859_Ultimate.webp"
+      },
+      {
+        "id": "707eab51-4836-f488-046a-cda6bf494859_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      },
+      {
+        "id": "707eab51-4836-f488-046a-cda6bf494859_Passive",
+        "slot": "Passive",
+        "sortOrder": 5,
+        "keyHint": null,
+        "displayName": "虺毒",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "569fdd95-4d10-43ab-ca70-79becc718b46",
+    "displayName": "贤者",
+    "englishName": "Sage",
+    "iconRelPath": "images/agents/569fdd95-4d10-43ab-ca70-79becc718b46.webp",
+    "abilities": [
+      {
+        "id": "569fdd95-4d10-43ab-ca70-79becc718b46_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "玉城",
+        "iconRelPath": "images/abilities/569fdd95-4d10-43ab-ca70-79becc718b46_Grenade.webp"
+      },
+      {
+        "id": "569fdd95-4d10-43ab-ca70-79becc718b46_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "薄冰",
+        "iconRelPath": "images/abilities/569fdd95-4d10-43ab-ca70-79becc718b46_Ability1.webp"
+      },
+      {
+        "id": "569fdd95-4d10-43ab-ca70-79becc718b46_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "逢春",
+        "iconRelPath": "images/abilities/569fdd95-4d10-43ab-ca70-79becc718b46_Ability2.webp"
+      },
+      {
+        "id": "569fdd95-4d10-43ab-ca70-79becc718b46_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "再起",
+        "iconRelPath": "images/abilities/569fdd95-4d10-43ab-ca70-79becc718b46_Ultimate.webp"
+      },
+      {
+        "id": "569fdd95-4d10-43ab-ca70-79becc718b46_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "7c8a4701-4de6-9355-b254-e09bc2a34b72",
+    "displayName": "迷核",
+    "englishName": "Miks",
+    "iconRelPath": "images/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72.webp",
+    "abilities": [
+      {
+        "id": "7c8a4701-4de6-9355-b254-e09bc2a34b72_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "电音脉冲",
+        "iconRelPath": "images/abilities/7c8a4701-4de6-9355-b254-e09bc2a34b72_Grenade.webp"
+      },
+      {
+        "id": "7c8a4701-4de6-9355-b254-e09bc2a34b72_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "共振谐律",
+        "iconRelPath": "images/abilities/7c8a4701-4de6-9355-b254-e09bc2a34b72_Ability1.webp"
+      },
+      {
+        "id": "7c8a4701-4de6-9355-b254-e09bc2a34b72_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "声波帷幕",
+        "iconRelPath": "images/abilities/7c8a4701-4de6-9355-b254-e09bc2a34b72_Ability2.webp"
+      },
+      {
+        "id": "7c8a4701-4de6-9355-b254-e09bc2a34b72_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "音脉强袭",
+        "iconRelPath": "images/abilities/7c8a4701-4de6-9355-b254-e09bc2a34b72_Ultimate.webp"
+      },
+      {
+        "id": "7c8a4701-4de6-9355-b254-e09bc2a34b72_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04",
+    "displayName": "遐思",
+    "englishName": "Hush",
+    "iconRelPath": "images/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04.webp",
+    "abilities": [
+      {
+        "id": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "身随念动",
+        "iconRelPath": "images/abilities/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04_Grenade.webp"
+      },
+      {
+        "id": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "灵光一念",
+        "iconRelPath": "images/abilities/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04_Ability1.webp"
+      },
+      {
+        "id": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "念落星移",
+        "iconRelPath": "images/abilities/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04_Ability2.webp"
+      },
+      {
+        "id": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "万念皆空",
+        "iconRelPath": "images/abilities/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04_Ultimate.webp"
+      },
+      {
+        "id": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      },
+      {
+        "id": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04_Passive",
+        "slot": "Passive",
+        "sortOrder": 5,
+        "keyHint": null,
+        "displayName": "念力",
+        "iconRelPath": "images/abilities/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04_Passive.webp"
+      }
+    ]
+  },
+  {
+    "uuid": "b444168c-4e35-8076-db47-ef9bf368f384",
+    "displayName": "钛狐",
+    "englishName": "Tejo",
+    "iconRelPath": "images/agents/b444168c-4e35-8076-db47-ef9bf368f384.webp",
+    "abilities": [
+      {
+        "id": "b444168c-4e35-8076-db47-ef9bf368f384_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "潜袭爬虫",
+        "iconRelPath": "images/abilities/b444168c-4e35-8076-db47-ef9bf368f384_Grenade.webp"
+      },
+      {
+        "id": "b444168c-4e35-8076-db47-ef9bf368f384_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "特快专递",
+        "iconRelPath": "images/abilities/b444168c-4e35-8076-db47-ef9bf368f384_Ability1.webp"
+      },
+      {
+        "id": "b444168c-4e35-8076-db47-ef9bf368f384_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "精准投放",
+        "iconRelPath": "images/abilities/b444168c-4e35-8076-db47-ef9bf368f384_Ability2.webp"
+      },
+      {
+        "id": "b444168c-4e35-8076-db47-ef9bf368f384_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "末日审判",
+        "iconRelPath": "images/abilities/b444168c-4e35-8076-db47-ef9bf368f384_Ultimate.webp"
+      },
+      {
+        "id": "b444168c-4e35-8076-db47-ef9bf368f384_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "cc8b64c8-4b25-4ff9-6e7f-37b4da43d235",
+    "displayName": "钢锁",
+    "englishName": "Deadlock",
+    "iconRelPath": "images/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235.webp",
+    "abilities": [
+      {
+        "id": "cc8b64c8-4b25-4ff9-6e7f-37b4da43d235_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "阻域屏障",
+        "iconRelPath": "images/abilities/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235_Grenade.webp"
+      },
+      {
+        "id": "cc8b64c8-4b25-4ff9-6e7f-37b4da43d235_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "声感陷阱",
+        "iconRelPath": "images/abilities/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235_Ability1.webp"
+      },
+      {
+        "id": "cc8b64c8-4b25-4ff9-6e7f-37b4da43d235_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "重力捕网",
+        "iconRelPath": "images/abilities/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235_Ability2.webp"
+      },
+      {
+        "id": "cc8b64c8-4b25-4ff9-6e7f-37b4da43d235_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "断魂索道",
+        "iconRelPath": "images/abilities/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235_Ultimate.webp"
+      },
+      {
+        "id": "cc8b64c8-4b25-4ff9-6e7f-37b4da43d235_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "5f8d3a7f-467b-97f3-062c-13acf203c006",
+    "displayName": "铁臂",
+    "englishName": "Breach",
+    "iconRelPath": "images/agents/5f8d3a7f-467b-97f3-062c-13acf203c006.webp",
+    "abilities": [
+      {
+        "id": "5f8d3a7f-467b-97f3-062c-13acf203c006_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "剧震余波",
+        "iconRelPath": "images/abilities/5f8d3a7f-467b-97f3-062c-13acf203c006_Grenade.webp"
+      },
+      {
+        "id": "5f8d3a7f-467b-97f3-062c-13acf203c006_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "闪点爆破",
+        "iconRelPath": "images/abilities/5f8d3a7f-467b-97f3-062c-13acf203c006_Ability1.webp"
+      },
+      {
+        "id": "5f8d3a7f-467b-97f3-062c-13acf203c006_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "山崩地陷",
+        "iconRelPath": "images/abilities/5f8d3a7f-467b-97f3-062c-13acf203c006_Ability2.webp"
+      },
+      {
+        "id": "5f8d3a7f-467b-97f3-062c-13acf203c006_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "惊雷卷地",
+        "iconRelPath": "images/abilities/5f8d3a7f-467b-97f3-062c-13acf203c006_Ultimate.webp"
+      },
+      {
+        "id": "5f8d3a7f-467b-97f3-062c-13acf203c006_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "117ed9e3-49f3-6512-3ccf-0cada7e3823b",
+    "displayName": "零",
+    "englishName": "Cypher",
+    "iconRelPath": "images/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b.webp",
+    "abilities": [
+      {
+        "id": "117ed9e3-49f3-6512-3ccf-0cada7e3823b_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "震慑绊线",
+        "iconRelPath": "images/abilities/117ed9e3-49f3-6512-3ccf-0cada7e3823b_Grenade.webp"
+      },
+      {
+        "id": "117ed9e3-49f3-6512-3ccf-0cada7e3823b_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "赛博囚笼",
+        "iconRelPath": "images/abilities/117ed9e3-49f3-6512-3ccf-0cada7e3823b_Ability1.webp"
+      },
+      {
+        "id": "117ed9e3-49f3-6512-3ccf-0cada7e3823b_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "战术监控",
+        "iconRelPath": "images/abilities/117ed9e3-49f3-6512-3ccf-0cada7e3823b_Ability2.webp"
+      },
+      {
+        "id": "117ed9e3-49f3-6512-3ccf-0cada7e3823b_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "神经取析",
+        "iconRelPath": "images/abilities/117ed9e3-49f3-6512-3ccf-0cada7e3823b_Ultimate.webp"
+      },
+      {
+        "id": "117ed9e3-49f3-6512-3ccf-0cada7e3823b_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "f94c3b30-42be-e959-889c-5aa313dba261",
+    "displayName": "雷兹",
+    "englishName": "Raze",
+    "iconRelPath": "images/agents/f94c3b30-42be-e959-889c-5aa313dba261.webp",
+    "abilities": [
+      {
+        "id": "f94c3b30-42be-e959-889c-5aa313dba261_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "花车巡游",
+        "iconRelPath": "images/abilities/f94c3b30-42be-e959-889c-5aa313dba261_Grenade.webp"
+      },
+      {
+        "id": "f94c3b30-42be-e959-889c-5aa313dba261_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "惊喜翻腾",
+        "iconRelPath": "images/abilities/f94c3b30-42be-e959-889c-5aa313dba261_Ability1.webp"
+      },
+      {
+        "id": "f94c3b30-42be-e959-889c-5aa313dba261_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "彩雷飞溅",
+        "iconRelPath": "images/abilities/f94c3b30-42be-e959-889c-5aa313dba261_Ability2.webp"
+      },
+      {
+        "id": "f94c3b30-42be-e959-889c-5aa313dba261_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "晚安焰火",
+        "iconRelPath": "images/abilities/f94c3b30-42be-e959-889c-5aa313dba261_Ultimate.webp"
+      },
+      {
+        "id": "f94c3b30-42be-e959-889c-5aa313dba261_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "bb2a4828-46eb-8cd1-e765-15848195d751",
+    "displayName": "霓虹",
+    "englishName": "Neon",
+    "iconRelPath": "images/agents/bb2a4828-46eb-8cd1-e765-15848195d751.webp",
+    "abilities": [
+      {
+        "id": "bb2a4828-46eb-8cd1-e765-15848195d751_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "高速通道",
+        "iconRelPath": "images/abilities/bb2a4828-46eb-8cd1-e765-15848195d751_Grenade.webp"
+      },
+      {
+        "id": "bb2a4828-46eb-8cd1-e765-15848195d751_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "闪电弹球",
+        "iconRelPath": "images/abilities/bb2a4828-46eb-8cd1-e765-15848195d751_Ability1.webp"
+      },
+      {
+        "id": "bb2a4828-46eb-8cd1-e765-15848195d751_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "充能疾驰",
+        "iconRelPath": "images/abilities/bb2a4828-46eb-8cd1-e765-15848195d751_Ability2.webp"
+      },
+      {
+        "id": "bb2a4828-46eb-8cd1-e765-15848195d751_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "超限暴走",
+        "iconRelPath": "images/abilities/bb2a4828-46eb-8cd1-e765-15848195d751_Ultimate.webp"
+      },
+      {
+        "id": "bb2a4828-46eb-8cd1-e765-15848195d751_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      },
+      {
+        "id": "bb2a4828-46eb-8cd1-e765-15848195d751_Passive",
+        "slot": "Passive",
+        "sortOrder": 5,
+        "keyHint": null,
+        "displayName": "蓄能电芯",
+        "iconRelPath": null
+      }
+    ]
+  },
+  {
+    "uuid": "dade69b4-4f5a-8528-247b-219e5a1facd6",
+    "displayName": "黑梦",
+    "englishName": "Fade",
+    "iconRelPath": "images/agents/dade69b4-4f5a-8528-247b-219e5a1facd6.webp",
+    "abilities": [
+      {
+        "id": "dade69b4-4f5a-8528-247b-219e5a1facd6_Grenade",
+        "slot": "Grenade",
+        "sortOrder": 0,
+        "keyHint": "C",
+        "displayName": "黯兽",
+        "iconRelPath": "images/abilities/dade69b4-4f5a-8528-247b-219e5a1facd6_Grenade.webp"
+      },
+      {
+        "id": "dade69b4-4f5a-8528-247b-219e5a1facd6_Ability1",
+        "slot": "Ability1",
+        "sortOrder": 1,
+        "keyHint": "Q",
+        "displayName": "幽爪",
+        "iconRelPath": "images/abilities/dade69b4-4f5a-8528-247b-219e5a1facd6_Ability1.webp"
+      },
+      {
+        "id": "dade69b4-4f5a-8528-247b-219e5a1facd6_Ability2",
+        "slot": "Ability2",
+        "sortOrder": 2,
+        "keyHint": "E",
+        "displayName": "诡眼",
+        "iconRelPath": "images/abilities/dade69b4-4f5a-8528-247b-219e5a1facd6_Ability2.webp"
+      },
+      {
+        "id": "dade69b4-4f5a-8528-247b-219e5a1facd6_Ultimate",
+        "slot": "Ultimate",
+        "sortOrder": 3,
+        "keyHint": "X",
+        "displayName": "夜临",
+        "iconRelPath": "images/abilities/dade69b4-4f5a-8528-247b-219e5a1facd6_Ultimate.webp"
+      },
+      {
+        "id": "dade69b4-4f5a-8528-247b-219e5a1facd6_GENERIC",
+        "slot": "GENERIC",
+        "sortOrder": 4,
+        "keyHint": null,
+        "displayName": "通用 / 非技能",
+        "iconRelPath": null
+      },
+      {
+        "id": "dade69b4-4f5a-8528-247b-219e5a1facd6_Passive",
+        "slot": "Passive",
+        "sortOrder": 5,
+        "keyHint": null,
+        "displayName": "魇迹",
+        "iconRelPath": null
+      }
+    ]
+  }
+]
