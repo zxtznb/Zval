@@ -161,6 +161,9 @@ private class ContainerEditorDataSource(
     override fun deleteLineupMedia(uuid: String) {
         c.mediaStorage.deleteLineupMedia(uuid)
     }
+    override suspend fun commitLineupMedia(targetUuid: String, sourceFiles: List<Pair<File, String>>) {
+        c.mediaStorage.commitLineupMedia(targetUuid, sourceFiles)
+    }
     override suspend fun importVideoClip(uriString: String, lineupUuid: String, aimTimeMs: Long?): ImportedClipResult =
         c.mediaStorage.importVideoClip(appContext, Uri.parse(uriString), lineupUuid, aimTimeMs)
     override suspend fun importStaticImage(uriString: String, lineupUuid: String, baseName: String): File =

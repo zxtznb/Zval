@@ -14,7 +14,14 @@ import java.util.Locale
 object LineupPresentation {
     const val UNKNOWN_AGENT_LABEL = "未知英雄 · 请前往设置页更新游戏数据"
     const val UNKNOWN_MAP_LABEL = "未知地图 · 请前往设置页更新游戏数据"
+    const val UNKNOWN_MAP_AND_AGENT_LABEL = "未知地图与英雄 · 请前往设置页更新游戏数据"
     const val UNKNOWN_ABILITY_LABEL = "未知技能"
+
+    fun unknownDataBannerLabel(unknownMap: Boolean, unknownAgent: Boolean): String = when {
+        unknownMap && unknownAgent -> UNKNOWN_MAP_AND_AGENT_LABEL
+        unknownMap -> UNKNOWN_MAP_LABEL
+        else -> UNKNOWN_AGENT_LABEL
+    }
 
     /** Slots surfaced in filters: 4 active abilities + the per-agent GENERIC slot (Passive hidden). */
     private val FILTER_SLOTS = setOf("Grenade", "Ability1", "Ability2", "Ultimate", "GENERIC")

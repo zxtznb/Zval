@@ -7,6 +7,7 @@ import com.zval.lineups.data.db.CustomTagEntity
 import com.zval.lineups.data.db.LineupEntity
 import com.zval.lineups.data.db.MapEntity
 import com.zval.lineups.data.media.ImportedClipResult
+import com.zval.lineups.data.media.MediaStorageManager
 import com.zval.lineups.data.prefs.ZvalPrefsSnapshot
 import com.zval.lineups.data.transfer.DiagLogger
 import com.zval.lineups.data.transfer.ExportPackResult
@@ -272,6 +273,120 @@ class ViewModelsTest {
         assertEquals(0f, saved.aimFocusX, 1e-5f)
         assertEquals(1f, saved.aimFocusY, 1e-5f)
     }
+
+    @Test
+    fun editorEditModeIsolatesDraftMediaUntilSaveAndProtectsOriginalOnCancel() = runTest(testDispatcher) {
+        val mediaRoot = tmp.newFolder("editor_edit_isolation")
+        val origDir = File(mediaRoot, "lu-edit").apply { mkdirs() }
+        val origClip = File(origDir, "clip.mp4").apply { writeText("ORIG_CLIP") }
+        val origAim = File(origDir, "aim.jpg").apply { writeText("ORIG_AIM") }
+        val existing = LineupEntity(
+            uuid = "lu-edit",
+            title = "原毒幕",
+            mapUuid = "map-ascent",
+            agentUuid = "agent-viper",
+            abilityId = "agent-viper_Ability2",
+            side = Side.ATTACK.name,
+            mediaType = MediaType.VIDEO.name,
+            mediaFilesJson = """[{"file":"clip.mp4","role":"CLIP"},{"file":"aim.jpg","role":"AIM_FRAME"}]""",
+            durationMs = 8000L,
+            aimTimestampMs = 3000L,
+        )
+        val source = FakeEditorDataSource(mediaRoot, existingLineups = mapOf("lu-edit" to existing))
+        val vm = EditorViewModel(
+            existingUuid = "lu-edit",
+            initialMapUuid = null,
+            initialAgentUuid = null,
+            source = source,
+            ioDispatcher = testDispatcher,
+            aimDebounceMs = 0L,
+        )
+        advanceUntilIdle()
+
+        // Import replacement clip & scrub aim timestamp inside edit mode
+        vm.importVideoClip("content://test/new_clip.mp4")
+        advanceUntilIdle()
+        vm.setAimTimestampMs(5200L)
+        advanceUntilIdle()
+
+        // Before Save, original live directory must remain completely untouched
+        assertEquals("ORIG_CLIP", origClip.readText())
+        assertEquals("ORIG_AIM", origAim.readText())
+
+        // Cancel discards isolated draft directory without harming live media
+        vm.discardDraftIfNew()
+        advanceUntilIdle()
+        assertEquals("ORIG_CLIP", origClip.readText())
+        assertEquals("ORIG_AIM", origAim.readText())
+        val leftoverEditDirs = mediaRoot.listFiles()?.filter { it.name.startsWith(".edit_") }.orEmpty()
+        assertTrue("Expected isolated edit draft dir to be cleaned up", leftoverEditDirs.isEmpty())
+    }
+
+    @Test
+    fun editorSaveWithinAimDebounceWindowForcesFreshAimExtraction() = runTest(testDispatcher) {
+        val mediaRoot = tmp.newFolder("editor_aim_debounce")
+        val source = FakeEditorDataSource(mediaRoot)
+        val vm = EditorViewModel(
+            existingUuid = null,
+            initialMapUuid = "map-ascent",
+            initialAgentUuid = "agent-viper",
+            source = source,
+            ioDispatcher = testDispatcher,
+            aimDebounceMs = 220L,
+        )
+        advanceUntilIdle()
+
+        vm.importVideoClip("content://test/clip.mp4")
+        advanceUntilIdle()
+        assertEquals(3500L, vm.uiState.value.aimTimestampMs)
+
+        // Move aim slider and immediately tap Save BEFORE the 220ms debounce elapses
+        vm.setAimTimestampMs(6400L)
+        vm.save()
+        advanceUntilIdle()
+
+        val saved = requireNotNull(source.savedEntity)
+        assertEquals(6400L, saved.aimTimestampMs)
+        assertTrue("Expected save() to re-extract aim.jpg at 6400ms", 6400L in source.extractedAimTimes)
+        val finalAim = File(File(mediaRoot, saved.uuid), "aim.jpg")
+        assertEquals("aim@6400", finalAim.readText())
+    }
+
+    @Test
+    fun unknownDataBannerDistinguishesUnknownMapAndAgent() {
+        assertEquals(LineupPresentation.UNKNOWN_MAP_LABEL, LineupPresentation.unknownDataBannerLabel(unknownMap = true, unknownAgent = false))
+        assertEquals(LineupPresentation.UNKNOWN_AGENT_LABEL, LineupPresentation.unknownDataBannerLabel(unknownMap = false, unknownAgent = true))
+        assertEquals(LineupPresentation.UNKNOWN_MAP_AND_AGENT_LABEL, LineupPresentation.unknownDataBannerLabel(unknownMap = true, unknownAgent = true))
+    }
+
+    @Test
+    fun detailViewModelIgnoresAimFreezeInImagesMode() = runTest(testDispatcher) {
+        val mediaRoot = tmp.newFolder("detail_images")
+        val logFile = File(tmp.root, "logs/diag_img.log")
+        val diagLogger = DiagLogger(logFile = logFile, deviceHeaderProvider = { "TestDevice" })
+        val playback = FakePlaybackControl()
+        val entity = LineupEntity(
+            uuid = "lu-img",
+            title = "三联图点位",
+            mapUuid = "map-ascent",
+            agentUuid = "agent-viper",
+            abilityId = "agent-viper_Ability2",
+            side = Side.ATTACK.name,
+            mediaType = MediaType.IMAGES.name,
+            mediaFilesJson = """[{"file":"img_1_stand.jpg","role":"STAND"}]""",
+        )
+        val vm = DetailViewModel(
+            lineupUuid = "lu-img",
+            source = FakeDetailDataSource(entity, mediaRoot),
+            playback = playback,
+            diagLogger = diagLogger,
+            ioDispatcher = testDispatcher,
+        )
+        advanceUntilIdle()
+        vm.toggleAimFreeze()
+        assertFalse(vm.uiState.value.isAimFrozen)
+        assertNull(playback.lastSeekExactMs)
+    }
 }
 
 private class FakePlaybackControl : PlaybackControl {
@@ -348,9 +463,14 @@ private class FakeLookupDataSource(
     override fun mediaFile(uuid: String, name: String): File = File(File(mediaRoot, uuid), name)
 }
 
-private class FakeEditorDataSource(private val mediaRoot: File) : EditorDataSource {
+private class FakeEditorDataSource(
+    private val mediaRoot: File,
+    private val existingLineups: Map<String, LineupEntity> = emptyMap(),
+) : EditorDataSource {
+    private val storage = MediaStorageManager(mediaRoot)
     var nextImportedClip: ImportedClipResult? = null
     var savedEntity: LineupEntity? = null
+    val extractedAimTimes = mutableListOf<Long>()
 
     override val maps: Flow<List<MapEntity>> = flowOf(listOf(MapEntity("map-ascent", "亚海悬城")))
     override val agents: Flow<List<AgentEntity>> = flowOf(listOf(AgentEntity("agent-viper", "蝰蛇")))
@@ -359,18 +479,31 @@ private class FakeEditorDataSource(private val mediaRoot: File) : EditorDataSour
     )
     override fun observeCustomTags(category: String): Flow<List<CustomTagEntity>> = flowOf(emptyList())
     override suspend fun loadPresets(): PresetsDto = PresetsDto(listOf("A点", "B点"), listOf("站投", "跳投"))
-    override suspend fun getLineup(uuid: String): LineupEntity? = null
+    override suspend fun getLineup(uuid: String): LineupEntity? = existingLineups[uuid]
     override suspend fun saveLineup(entity: LineupEntity) {
         savedEntity = entity
     }
     override suspend fun addCustomTag(category: String, label: String) = Unit
-    override fun mediaFile(uuid: String, fileName: String): File = File(File(mediaRoot, uuid), fileName)
+    override fun mediaFile(uuid: String, fileName: String): File = storage.mediaFile(uuid, fileName)
     override fun deleteLineupMedia(uuid: String) {
-        File(mediaRoot, uuid).deleteRecursively()
+        storage.deleteLineupMedia(uuid)
     }
-    override suspend fun importVideoClip(uriString: String, lineupUuid: String, aimTimeMs: Long?): ImportedClipResult =
-        requireNotNull(nextImportedClip)
+    override suspend fun commitLineupMedia(targetUuid: String, sourceFiles: List<Pair<File, String>>) {
+        storage.commitLineupMedia(targetUuid, sourceFiles)
+    }
+    override suspend fun importVideoClip(uriString: String, lineupUuid: String, aimTimeMs: Long?): ImportedClipResult {
+        nextImportedClip?.let { return it }
+        val dir = storage.lineupDir(lineupUuid).apply { mkdirs() }
+        val clip = File(dir, "clip.mp4").apply { writeText("clip:$uriString") }
+        val aim = File(dir, "aim.jpg").apply { writeText("aim@${aimTimeMs ?: 3500L}") }
+        return ImportedClipResult(clip, aim, durationMs = 7000L, warnings = emptyList())
+    }
     override suspend fun importStaticImage(uriString: String, lineupUuid: String, baseName: String): File =
-        File(File(mediaRoot, lineupUuid), "$baseName.jpg")
-    override suspend fun extractAimFrame(videoFile: File, timeMs: Long, outputJpg: File): Boolean = true
+        File(storage.lineupDir(lineupUuid).apply { mkdirs() }, "$baseName.jpg").apply { writeText("img:$uriString") }
+    override suspend fun extractAimFrame(videoFile: File, timeMs: Long, outputJpg: File): Boolean {
+        extractedAimTimes += timeMs
+        outputJpg.parentFile?.mkdirs()
+        outputJpg.writeText("aim@$timeMs")
+        return true
+    }
 }

@@ -716,10 +716,11 @@ private fun ImagesDetailLayout(
             .statusBarsPadding()
             .navigationBarsPadding(),
     ) {
+        val currentImageLabel = images.getOrNull(pagerState.currentPage)?.label
         DetailHeader(
             title = state.title,
-            subtitle = if (images.isNotEmpty()) {
-                "${pagerState.currentPage + 1} / ${images.size} · ${images[pagerState.currentPage].label}"
+            subtitle = if (currentImageLabel != null) {
+                "${pagerState.currentPage + 1} / ${images.size} · $currentImageLabel"
             } else {
                 state.subtitle
             },
@@ -894,13 +895,25 @@ private fun ZoomableHighResImage(
             .pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown(requireUnconsumed = false)
+                    var totalPan = Offset.Zero
+                    var pastTouchSlop = false
+                    val touchSlop = viewConfiguration.touchSlop
                     do {
                         val event = awaitPointerEvent()
                         val pointerCount = event.changes.count { it.pressed }
                         val zoomChange = event.calculateZoom()
                         val panChange = event.calculatePan()
 
-                        if (pointerCount >= 2 || scale > 1.05f) {
+                        if (pointerCount >= 2) {
+                            pastTouchSlop = true
+                        } else if (!pastTouchSlop && scale > 1.05f) {
+                            totalPan += panChange
+                            if (totalPan.getDistance() > touchSlop) {
+                                pastTouchSlop = true
+                            }
+                        }
+
+                        if (pastTouchSlop && (pointerCount >= 2 || scale > 1.05f)) {
                             val oldScale = scale
                             val newScale = (oldScale * zoomChange).coerceIn(1f, 5f)
                             val w = size.width.toFloat()
@@ -918,7 +931,7 @@ private fun ZoomableHighResImage(
                             scale = newScale
                             pan = Offset(newPan.x.coerceIn(-maxX, maxX), newPan.y.coerceIn(-maxY, maxY))
                             onScaleChanged(newScale)
-                            // Consume events only when zooming or panning while zoomed in.
+                            // Consume events only when zooming or actively panning past touch slop.
                             event.changes.forEach { change ->
                                 if (change.positionChanged()) change.consume()
                             }

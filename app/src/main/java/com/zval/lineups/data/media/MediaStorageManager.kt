@@ -40,6 +40,31 @@ class MediaStorageManager(
         return if (dir.exists()) dir.deleteRecursively() else true
     }
 
+    /**
+     * Atomically assemble the final media directory for [targetUuid] from [sourceFiles]
+     * (each pair maps source File -> destination file name inside targetUuid/) and swap via
+     * [replaceDirSafely], ensuring edit drafts never mutate live media until Save and stale
+     * removed slots are pruned.
+     */
+    fun commitLineupMedia(targetUuid: String, sourceFiles: List<Pair<File, String>>) {
+        val staging = File(mediaRoot.parentFile ?: mediaRoot, ".staging_commit_$targetUuid")
+        if (staging.exists()) staging.deleteRecursively()
+        staging.mkdirs()
+        try {
+            for ((src, destName) in sourceFiles) {
+                if (!src.exists()) continue
+                val dest = File(staging, destName)
+                src.inputStream().use { input ->
+                    FileOutputStream(dest).use { output -> input.copyTo(output, bufferSize = 65536) }
+                }
+            }
+            replaceDirSafely(lineupDir(targetUuid), staging)
+        } catch (t: Throwable) {
+            staging.deleteRecursively()
+            throw t
+        }
+    }
+
     fun inspectStorage(knownUuids: Set<String>): StorageStats {
         if (!mediaRoot.exists()) {
             return StorageStats(totalBytes = 0L, lineupDirCount = 0, orphanDirs = emptyList())

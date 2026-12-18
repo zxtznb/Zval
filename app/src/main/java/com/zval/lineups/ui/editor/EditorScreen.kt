@@ -220,8 +220,11 @@ fun EditorScreen(
                     active = state.mediaType == MediaType.VIDEO,
                     accent = ZvalColors.AttackRed,
                     onClick = {
-                        viewModel.setMediaType(MediaType.VIDEO)
-                        launchVideoPick()
+                        if (state.clipFile != null && state.mediaType != MediaType.VIDEO) {
+                            viewModel.setMediaType(MediaType.VIDEO)
+                        } else {
+                            launchVideoPick()
+                        }
                     },
                     modifier = Modifier.weight(1f),
                 )
@@ -688,9 +691,18 @@ private fun StaticImagesSlotsCard(
                             .background(ZvalColors.SurfaceElevated),
                         contentAlignment = Alignment.Center,
                     ) {
-                        if (item != null && item.file.exists()) {
+                        if (item != null) {
+                            val context = LocalContext.current
+                            val request = remember(item.file.absolutePath, item.version) {
+                                val cacheKey = "${item.file.absolutePath}#${item.version}"
+                                ImageRequest.Builder(context)
+                                    .data(item.file)
+                                    .memoryCacheKey(cacheKey)
+                                    .diskCacheKey(cacheKey)
+                                    .build()
+                            }
                             AsyncImage(
-                                model = item.file,
+                                model = request,
                                 contentDescription = title,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize(),

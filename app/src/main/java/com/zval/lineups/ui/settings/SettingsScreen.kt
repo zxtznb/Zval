@@ -28,6 +28,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +49,7 @@ import com.zval.lineups.ui.components.ZvalPill
 import com.zval.lineups.ui.theme.MinTouchTarget
 import com.zval.lineups.ui.theme.ZvalColors
 import com.zval.lineups.ui.theme.ZvalType
+import kotlinx.coroutines.launch
 
 @Composable
 fun SettingsScreen(
@@ -56,6 +58,7 @@ fun SettingsScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var pendingExportScope by remember { mutableStateOf(ExportScope.ALL) }
 
     val importPicker = rememberLauncherForActivityResult(
@@ -224,6 +227,7 @@ fun SettingsScreen(
                     SecondaryActionButton(
                         text = "清理孤立媒体",
                         height = 44.dp,
+                        enabled = !state.isBusy,
                         onClick = viewModel::cleanOrphanMedia,
                         modifier = Modifier.weight(1f),
                     )
@@ -232,7 +236,12 @@ fun SettingsScreen(
                         height = 44.dp,
                         borderColor = ZvalColors.DefenseCyan,
                         textColor = ZvalColors.DefenseCyan,
-                        onClick = { shareDiagLog(context, viewModel.ensureLogFileExists()) },
+                        onClick = {
+                            scope.launch {
+                                val file = viewModel.ensureLogFileExists()
+                                shareDiagLog(context, file)
+                            }
+                        },
                         modifier = Modifier.weight(1f),
                     )
                 }

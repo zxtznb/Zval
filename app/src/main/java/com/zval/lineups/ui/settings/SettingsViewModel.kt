@@ -74,6 +74,18 @@ class SettingsViewModel(
 
     val diagLogFile: File get() = container.diagLogger.logFile
 
+    private data class SettingsDataSnapshot(
+        val prefs: ZvalPrefsSnapshot,
+        val mapCount: Int,
+        val agentCount: Int,
+        val lineupCount: Int,
+        val selectedMapUuid: String?,
+        val selectedMapName: String?,
+        val selectedAgentUuid: String?,
+        val selectedAgentName: String?,
+        val storageStats: StorageStats,
+    )
+
     init {
         viewModelScope.launch {
             combine(
@@ -86,7 +98,7 @@ class SettingsViewModel(
                 val agent = agents.firstOrNull { it.uuid == prefs.selectedAgentUuid } ?: agents.firstOrNull()
                 val knownUuids = lineups.map { it.uuid }.toSet()
                 val stats = withContext(Dispatchers.IO) { container.mediaStorage.inspectStorage(knownUuids) }
-                _uiState.value.copy(
+                SettingsDataSnapshot(
                     prefs = prefs,
                     mapCount = maps.size,
                     agentCount = agents.size,
@@ -97,7 +109,21 @@ class SettingsViewModel(
                     selectedAgentName = agent?.displayName,
                     storageStats = stats,
                 )
-            }.collect { updated -> _uiState.value = updated }
+            }.collect { snap ->
+                _uiState.update { cur ->
+                    cur.copy(
+                        prefs = snap.prefs,
+                        mapCount = snap.mapCount,
+                        agentCount = snap.agentCount,
+                        lineupCount = snap.lineupCount,
+                        selectedMapUuid = snap.selectedMapUuid,
+                        selectedMapName = snap.selectedMapName,
+                        selectedAgentUuid = snap.selectedAgentUuid,
+                        selectedAgentName = snap.selectedAgentName,
+                        storageStats = snap.storageStats,
+                    )
+                }
+            }
         }
     }
 
@@ -238,23 +264,35 @@ class SettingsViewModel(
     }
 
     fun cleanOrphanMedia() {
+        if (_uiState.value.isBusy) return
         viewModelScope.launch {
-            val cleaned = withContext(Dispatchers.IO) {
-                val known = container.database.lineupDao().getAllUuids().toSet()
-                container.mediaStorage.cleanOrphanMedia(known)
-            }
-            refreshStorageStats()
-            _uiState.update {
-                it.copy(message = if (cleaned > 0) "已清理 $cleaned 个孤立媒体目录" else "没有发现孤立媒体目录")
+            _uiState.update { it.copy(isBusy = true, message = null) }
+            runCatching {
+                val cleaned = withContext(Dispatchers.IO) {
+                    val known = container.database.lineupDao().getAllUuids().toSet()
+                    container.mediaStorage.cleanOrphanMedia(known)
+                }
+                refreshStorageStats()
+                cleaned
+            }.onSuccess { cleaned ->
+                _uiState.update {
+                    it.copy(
+                        isBusy = false,
+                        message = if (cleaned > 0) "已清理 $cleaned 个孤立媒体目录" else "没有发现孤立媒体目录",
+                    )
+                }
+            }.onFailure { err ->
+                container.diagLogger.log("STORAGE", "Orphan cleanup failed", err)
+                _uiState.update { it.copy(isBusy = false, message = "清理失败：${err.message}") }
             }
         }
     }
 
-    fun ensureLogFileExists(): File {
+    suspend fun ensureLogFileExists(): File = withContext(Dispatchers.IO) {
         if (!diagLogFile.exists()) {
             container.diagLogger.log("DIAG", "Diagnostic log exported from SettingsScreen")
         }
-        return diagLogFile
+        diagLogFile
     }
 
     fun consumeMessage() = _uiState.update { it.copy(message = null) }

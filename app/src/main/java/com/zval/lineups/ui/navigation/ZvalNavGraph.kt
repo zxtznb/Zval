@@ -10,7 +10,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -33,6 +32,7 @@ import com.zval.lineups.ui.settings.SettingsViewModel
 import com.zval.lineups.ui.settings.StagedZipInfo
 import com.zval.lineups.ui.settings.queryDisplayName
 import java.io.File
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -72,32 +72,47 @@ fun ZvalNavGraph(
     val navController = rememberNavController()
     val scope = rememberCoroutineScope()
 
-    val incomingUri by pendingImportUri.collectAsStateWithLifecycle()
     var externalStagedZip by remember { mutableStateOf<StagedZipInfo?>(null) }
     var externalImportSummary by remember { mutableStateOf<ImportSummary?>(null) }
 
-    // Global external .zip intake (ACTION_VIEW / ACTION_SEND from browser download or WeChat)
-    LaunchedEffect(incomingUri) {
-        val uri = incomingUri ?: return@LaunchedEffect
-        onClearPendingImportUri()
-        var staged: File? = null
-        runCatching {
-            staged = container.zipPackTransfer.stageExternalUri(uri)
-            val manifest = container.zipPackTransfer.inspectStagedZip(staged!!)
-            val existingUuids = withContext(Dispatchers.IO) { container.database.lineupDao().getAllUuids().toSet() }
-            val conflicts = manifest.lineups.count { it.uuid in existingUuids }
-            StagedZipInfo(
-                stageFile = staged!!,
-                sourceLabel = queryDisplayName(context, uri) ?: uri.lastPathSegment ?: "外部点位包.zip",
-                totalLineups = manifest.lineups.size,
-                conflictCount = conflicts,
-            )
-        }.onSuccess { info ->
-            externalStagedZip = info
-        }.onFailure { err ->
-            staged?.delete()
-            container.diagLogger.log("EXTERNAL_IMPORT", "Failed staging external URI", err)
-            Toast.makeText(context, err.message ?: "无法导入所选文件", Toast.LENGTH_LONG).show()
+    fun popIfNotRoot() {
+        if (navController.previousBackStackEntry != null) {
+            navController.popBackStack()
+        }
+    }
+
+    // Global external .zip intake (ACTION_VIEW / ACTION_SEND from browser download or WeChat).
+    // Keyed on the StateFlow instance (not its value) so clearing pendingImportUri never cancels in-flight staging.
+    LaunchedEffect(pendingImportUri) {
+        pendingImportUri.collect { uri ->
+            if (uri == null) return@collect
+            onClearPendingImportUri()
+            scope.launch {
+                var staged: File? = null
+                runCatching {
+                    staged = container.zipPackTransfer.stageExternalUri(uri)
+                    val manifest = container.zipPackTransfer.inspectStagedZip(staged!!)
+                    val existingUuids = withContext(Dispatchers.IO) { container.database.lineupDao().getAllUuids().toSet() }
+                    val conflicts = manifest.lineups.count { it.uuid in existingUuids }
+                    StagedZipInfo(
+                        stageFile = staged!!,
+                        sourceLabel = queryDisplayName(context, uri) ?: uri.lastPathSegment ?: "外部点位包.zip",
+                        totalLineups = manifest.lineups.size,
+                        conflictCount = conflicts,
+                    )
+                }.onSuccess { info ->
+                    val previous = externalStagedZip
+                    if (previous != null && previous.stageFile != info.stageFile) {
+                        withContext(Dispatchers.IO) { previous.stageFile.delete() }
+                    }
+                    externalStagedZip = info
+                }.onFailure { err ->
+                    if (err is CancellationException) throw err
+                    withContext(Dispatchers.IO) { staged?.delete() }
+                    container.diagLogger.log("EXTERNAL_IMPORT", "Failed staging external URI", err)
+                    Toast.makeText(context, err.message ?: "无法导入所选文件", Toast.LENGTH_LONG).show()
+                }
+            }
         }
     }
 
@@ -128,7 +143,7 @@ fun ZvalNavGraph(
             )
             DetailScreen(
                 viewModel = vm,
-                onBack = { navController.popBackStack() },
+                onBack = ::popIfNotRoot,
                 onEdit = { editUuid -> navController.navigate(ZvalRoutes.editor(uuid = editUuid)) },
             )
         }
@@ -162,10 +177,10 @@ fun ZvalNavGraph(
             )
             EditorScreen(
                 viewModel = vm,
-                onCancel = { navController.popBackStack() },
+                onCancel = ::popIfNotRoot,
                 onSaved = { savedUuid ->
                     if (!uuid.isNullOrBlank()) {
-                        navController.popBackStack()
+                        popIfNotRoot()
                     } else {
                         navController.navigate(ZvalRoutes.detail(savedUuid)) {
                             popUpTo(ZvalRoutes.LOOKUP)
@@ -179,7 +194,7 @@ fun ZvalNavGraph(
             val vm: SettingsViewModel = viewModel(factory = factory.settings())
             SettingsScreen(
                 viewModel = vm,
-                onBack = { navController.popBackStack() },
+                onBack = ::popIfNotRoot,
             )
         }
     }
@@ -203,7 +218,7 @@ fun ZvalNavGraph(
                 }
             },
             onDismiss = {
-                staged.stageFile.delete()
+                scope.launch(Dispatchers.IO) { staged.stageFile.delete() }
                 externalStagedZip = null
             },
         )

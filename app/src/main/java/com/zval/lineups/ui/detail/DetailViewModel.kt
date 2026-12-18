@@ -91,6 +91,7 @@ private data class Interaction(
     val isFullscreen: Boolean = false,
     val lastFreezeElapsedMs: Long? = null,
     val message: String? = null,
+    val isDeleting: Boolean = false,
     val deleted: Boolean = false,
 )
 
@@ -144,8 +145,8 @@ class DetailViewModel(
 
     private fun build(snap: Snapshot, inter: Interaction): DetailUiState {
         val lu = snap.lineup ?: return DetailUiState(
-            loading = false,
-            notFound = !inter.deleted,
+            loading = inter.isDeleting,
+            notFound = !inter.deleted && !inter.isDeleting,
             deleted = inter.deleted,
             keepScreenOn = snap.keepScreenOn,
         )
@@ -269,7 +270,12 @@ class DetailViewModel(
         val lu = _uiState.value.lineup ?: return
         viewModelScope.launch {
             val msg = runCatching { source.exportSingle(destUri, lu) }.fold(
-                onSuccess = { it.warning ?: "已导出单条点位包（${it.lineupCount} 条）" },
+                onSuccess = { res ->
+                    when {
+                        res.lineupCount == 0 -> res.warning ?: "导出失败：该点位媒体文件缺失，无法导出"
+                        else -> res.warning ?: "已导出单条点位包（${res.lineupCount} 条）"
+                    }
+                },
                 onFailure = { "导出失败：${it.message ?: it::class.java.simpleName}" },
             )
             interaction.update { it.copy(message = msg) }
@@ -278,11 +284,12 @@ class DetailViewModel(
 
     fun delete() {
         viewModelScope.launch {
+            interaction.update { it.copy(isDeleting = true) }
             playback.stopAndClear()
             loadedClipPath = null
             runCatching { withContext(ioDispatcher) { source.delete(lineupUuid) } }
-                .onSuccess { interaction.update { it.copy(deleted = true) } }
-                .onFailure { e -> interaction.update { it.copy(message = "删除失败：${e.message}") } }
+                .onSuccess { interaction.update { it.copy(isDeleting = false, deleted = true) } }
+                .onFailure { e -> interaction.update { it.copy(isDeleting = false, message = "删除失败：${e.message}") } }
         }
     }
 

@@ -1,6 +1,10 @@
 package com.zval.lineups
 
+import com.zval.lineups.model.TargetType
+import com.zval.lineups.ui.components.MinimapClustering
 import com.zval.lineups.ui.components.MinimapCoordTransform
+import com.zval.lineups.ui.components.MinimapMarker
+import com.zval.lineups.ui.components.Point2D
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -48,5 +52,25 @@ class MinimapCoordTransformTest {
         val r1x = MinimapCoordTransform.clusterRadiusNormalized(touchRadiusPx = 72f, fitRect = fit, scale = 1f)
         val r3x = MinimapCoordTransform.clusterRadiusNormalized(touchRadiusPx = 72f, fitRect = fit, scale = 3f)
         assertEquals(r1x / 3f, r3x, 1e-5f)
+    }
+
+    @Test
+    fun hitTestGroupsMatchesRenderedClusterAnchor() {
+        val m1 = MinimapMarker(id = "a", targetType = TargetType.POINT, landX = 0.50f, landY = 0.50f)
+        val m2 = MinimapMarker(id = "b", targetType = TargetType.POINT, landX = 0.58f, landY = 0.50f)
+        val radius = 0.10f
+
+        // Both markers cluster at m1's anchor (0.50, 0.50)
+        val grouped = MinimapClustering.groups(listOf(m1, m2), radius)
+        assertEquals(1, grouped.size)
+        assertEquals(listOf("a", "b"), grouped.first().map { it.id })
+
+        // Tapping the left side of the rendered cluster badge (dist 0.08 from m1, 0.16 from m2) returns both
+        val badgeEdgeTap = MinimapClustering.hitTestGroups(listOf(m1, m2), Point2D(0.42f, 0.50f), radius)
+        assertEquals(listOf("a", "b"), badgeEdgeTap)
+
+        // Tapping empty space near hidden m2 (dist 0.15 from rendered anchor) does not trigger a phantom hit
+        val emptySpaceTap = MinimapClustering.hitTestGroups(listOf(m1, m2), Point2D(0.65f, 0.50f), radius)
+        assertTrue(emptySpaceTap.isEmpty())
     }
 }

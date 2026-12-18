@@ -24,9 +24,12 @@ import com.zval.lineups.ui.components.Point2D
 import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -54,6 +57,7 @@ interface EditorDataSource {
     suspend fun addCustomTag(category: String, label: String)
     fun mediaFile(uuid: String, fileName: String): File
     fun deleteLineupMedia(uuid: String)
+    suspend fun commitLineupMedia(targetUuid: String, sourceFiles: List<Pair<File, String>>)
     suspend fun importVideoClip(uriString: String, lineupUuid: String, aimTimeMs: Long?): ImportedClipResult
     suspend fun importStaticImage(uriString: String, lineupUuid: String, baseName: String): File
     suspend fun extractAimFrame(videoFile: File, timeMs: Long, outputJpg: File): Boolean
@@ -63,6 +67,7 @@ data class ImageSlotItem(
     val role: MediaRole,
     val fileName: String,
     val file: File,
+    val version: Int = 0,
 )
 
 data class EditorUiState(
@@ -141,10 +146,20 @@ class EditorViewModel(
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val aimDebounceMs: Long = 220L,
 ) : ViewModel() {
+    private val isEditingExisting = !existingUuid.isNullOrBlank()
     private val draftUuid = existingUuid?.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString()
+    /**
+     * Isolated staging folder name for media writes. For brand-new lineups this equals [draftUuid];
+     * for editing existing lineups it uses a separate `.edit_*` folder so Cancel never mutates live media.
+     */
+    private val mediaWorkUuid = if (isEditingExisting) {
+        ".edit_${draftUuid}_${UUID.randomUUID().toString().take(8)}"
+    } else {
+        draftUuid
+    }
     private val _uiState = MutableStateFlow(
         EditorUiState(
-            isEditing = !existingUuid.isNullOrBlank(),
+            isEditing = isEditingExisting,
             draftUuid = draftUuid,
             mapUuid = initialMapUuid.orEmpty(),
             agentUuid = initialAgentUuid.orEmpty(),
@@ -154,6 +169,8 @@ class EditorViewModel(
 
     private var createdAt: Long = 0L
     private var hasDraftMediaOnDisk = false
+    private var mediaMutated = false
+    private var lastExtractedAimMs: Long? = null
     private var aimExtractJob: Job? = null
 
     init {
@@ -171,13 +188,17 @@ class EditorViewModel(
                     .associate { mf -> mf.role to ImageSlotItem(mf.role, mf.file, source.mediaFile(existing.uuid, mf.file)) }
                 val targetType = runCatching { TargetType.valueOf(existing.targetType) }.getOrDefault(TargetType.POINT)
                 val side = runCatching { Side.valueOf(existing.side) }.getOrDefault(Side.ATTACK)
+                val aimTimestamp = (existing.aimTimestampMs ?: 0L).coerceAtLeast(0L)
+                if (aimFile != null) {
+                    lastExtractedAimMs = aimTimestamp
+                }
                 _uiState.update {
                     it.copy(
                         mediaType = mediaType,
                         clipFile = clipFile,
                         aimFile = aimFile,
                         durationMs = existing.durationMs ?: 0L,
-                        aimTimestampMs = (existing.aimTimestampMs ?: 0L).coerceAtLeast(0L),
+                        aimTimestampMs = aimTimestamp,
                         aimFocusX = existing.aimFocusX.coerceIn(0f, 1f),
                         aimFocusY = existing.aimFocusY.coerceIn(0f, 1f),
                         images = imageMap,
@@ -230,10 +251,10 @@ class EditorViewModel(
                 .collect { raw ->
                     val filterable = LineupPresentation.filterableAbilities(raw)
                     _uiState.update { cur ->
-                        val resolvedAbility = if (filterable.any { it.id == cur.abilityId }) {
-                            cur.abilityId
-                        } else {
-                            filterable.firstOrNull()?.id.orEmpty()
+                        val resolvedAbility = when {
+                            filterable.any { it.id == cur.abilityId } -> cur.abilityId
+                            filterable.isEmpty() && cur.isEditing && cur.abilityId.isNotBlank() -> cur.abilityId
+                            else -> filterable.firstOrNull()?.id.orEmpty()
                         }
                         cur.copy(abilities = filterable, abilityId = resolvedAbility)
                     }
@@ -248,16 +269,21 @@ class EditorViewModel(
         val customActions: List<CustomTagEntity>,
     )
 
-    fun setMediaType(type: MediaType) = _uiState.update { it.copy(mediaType = type, errorMessage = null) }
+    fun setMediaType(type: MediaType) = _uiState.update { cur ->
+        if (cur.mediaType != type) mediaMutated = true
+        cur.copy(mediaType = type, errorMessage = null)
+    }
 
     fun importVideoClip(uriString: String) {
         viewModelScope.launch {
             _uiState.update { it.copy(isImportingMedia = true, errorMessage = null) }
             runCatching {
-                withContext(ioDispatcher) { source.importVideoClip(uriString, draftUuid, null) }
+                withContext(ioDispatcher) { source.importVideoClip(uriString, mediaWorkUuid, null) }
             }.onSuccess { result ->
                 hasDraftMediaOnDisk = true
+                mediaMutated = true
                 val defaultAimMs = (result.durationMs / 2L).coerceAtLeast(0L)
+                lastExtractedAimMs = if (result.aimFile.exists()) defaultAimMs else null
                 _uiState.update {
                     it.copy(
                         mediaType = MediaType.VIDEO,
@@ -288,12 +314,14 @@ class EditorViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isImportingMedia = true, errorMessage = null) }
             runCatching {
-                withContext(ioDispatcher) { source.importStaticImage(uriString, draftUuid, baseName) }
+                withContext(ioDispatcher) { source.importStaticImage(uriString, mediaWorkUuid, baseName) }
             }.onSuccess { file ->
                 hasDraftMediaOnDisk = true
+                mediaMutated = true
                 _uiState.update { cur ->
+                    val nextVersion = (cur.images[role]?.version ?: 0) + 1
                     val updated = cur.images.toMutableMap().apply {
-                        put(role, ImageSlotItem(role = role, fileName = file.name, file = file))
+                        put(role, ImageSlotItem(role = role, fileName = file.name, file = file, version = nextVersion))
                     }
                     cur.copy(mediaType = MediaType.IMAGES, images = updated, isImportingMedia = false)
                 }
@@ -306,6 +334,7 @@ class EditorViewModel(
     }
 
     fun removeImageSlot(role: MediaRole) {
+        mediaMutated = true
         _uiState.update { cur ->
             val updated = cur.images.toMutableMap().apply { remove(role) }
             cur.copy(images = updated)
@@ -321,11 +350,16 @@ class EditorViewModel(
         aimExtractJob?.cancel()
         aimExtractJob = viewModelScope.launch {
             delay(aimDebounceMs)
-            val aimOut = state.aimFile ?: source.mediaFile(draftUuid, "aim.jpg")
+            val aimOut = source.mediaFile(mediaWorkUuid, "aim.jpg")
             _uiState.update { it.copy(isExtractingAimFrame = true) }
             val ok = runCatching {
                 withContext(ioDispatcher) { source.extractAimFrame(clip, clamped, aimOut) }
             }.getOrDefault(false)
+            if (ok) {
+                hasDraftMediaOnDisk = true
+                mediaMutated = true
+                lastExtractedAimMs = clamped
+            }
             _uiState.update {
                 it.copy(
                     isExtractingAimFrame = false,
@@ -452,56 +486,93 @@ class EditorViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isSaving = true, errorMessage = null) }
             runCatching {
-                aimExtractJob?.cancel()
+                aimExtractJob?.cancelAndJoin()
+                val currentState = _uiState.value
                 val mediaEntries = withContext(ioDispatcher) {
-                    if (state.mediaType == MediaType.VIDEO) {
-                        val clip = requireNotNull(state.clipFile)
-                        val aimOut = source.mediaFile(draftUuid, "aim.jpg")
-                        if (!aimOut.exists() || state.aimFile == null) {
-                            source.extractAimFrame(clip, state.aimTimestampMs, aimOut)
+                    if (currentState.mediaType == MediaType.VIDEO) {
+                        val clip = requireNotNull(currentState.clipFile)
+                        val needsAimExtract = currentState.aimFile == null ||
+                            !currentState.aimFile.exists() ||
+                            lastExtractedAimMs != currentState.aimTimestampMs
+                        val aimFile = if (needsAimExtract) {
+                            val out = source.mediaFile(mediaWorkUuid, "aim.jpg")
+                            val extracted = source.extractAimFrame(clip, currentState.aimTimestampMs, out)
+                            if (extracted) {
+                                hasDraftMediaOnDisk = true
+                                mediaMutated = true
+                                lastExtractedAimMs = currentState.aimTimestampMs
+                                out
+                            } else {
+                                currentState.aimFile?.takeIf { it.exists() }
+                            }
+                        } else {
+                            currentState.aimFile
+                        }
+                        val commitList = buildList {
+                            add(clip to clip.name)
+                            if (aimFile != null && aimFile.exists()) {
+                                add(aimFile to "aim.jpg")
+                            }
+                        }
+                        if (mediaMutated || mediaWorkUuid != draftUuid && hasDraftMediaOnDisk) {
+                            source.commitLineupMedia(draftUuid, commitList)
                         }
                         buildList {
                             add(MediaFileEntry(file = clip.name, role = MediaRole.CLIP))
-                            if (aimOut.exists()) add(MediaFileEntry(file = aimOut.name, role = MediaRole.AIM_FRAME))
+                            if (aimFile != null && aimFile.exists()) {
+                                add(MediaFileEntry(file = "aim.jpg", role = MediaRole.AIM_FRAME))
+                            }
                         }
                     } else {
-                        listOf(MediaRole.STAND, MediaRole.AIM, MediaRole.LAND)
-                            .mapNotNull { state.images[it] }
-                            .map { MediaFileEntry(file = it.fileName, role = it.role) }
+                        val activeSlots = listOf(MediaRole.STAND, MediaRole.AIM, MediaRole.LAND)
+                            .mapNotNull { currentState.images[it] }
+                        if (mediaMutated || mediaWorkUuid != draftUuid && hasDraftMediaOnDisk) {
+                            source.commitLineupMedia(
+                                draftUuid,
+                                activeSlots.map { it.file to it.fileName },
+                            )
+                        }
+                        activeSlots.map { MediaFileEntry(file = it.fileName, role = it.role) }
                     }
                 }
 
                 val now = System.currentTimeMillis()
                 val entity = LineupEntity(
                     uuid = draftUuid,
-                    title = state.title.trim(),
-                    mapUuid = state.mapUuid,
-                    agentUuid = state.agentUuid,
-                    abilityId = state.abilityId,
-                    side = state.side.name,
-                    areaTag = state.areaTag?.takeIf { it.isNotBlank() },
-                    actionTagsJson = ZvalJson.encodeToString(ListSerializer(String.serializer()), state.actionTags),
-                    note = state.note.trim(),
-                    sourceUrl = SourceUrlSanitizer.extractCleanUrl(state.sourceUrl),
-                    mediaType = state.mediaType.name,
+                    title = currentState.title.trim(),
+                    mapUuid = currentState.mapUuid,
+                    agentUuid = currentState.agentUuid,
+                    abilityId = currentState.abilityId,
+                    side = currentState.side.name,
+                    areaTag = currentState.areaTag?.takeIf { it.isNotBlank() },
+                    actionTagsJson = ZvalJson.encodeToString(ListSerializer(String.serializer()), currentState.actionTags),
+                    note = currentState.note.trim(),
+                    sourceUrl = SourceUrlSanitizer.extractCleanUrl(currentState.sourceUrl),
+                    mediaType = currentState.mediaType.name,
                     mediaFilesJson = ZvalJson.encodeToString(ListSerializer(MediaFileEntry.serializer()), mediaEntries),
-                    durationMs = if (state.mediaType == MediaType.VIDEO) state.durationMs else null,
-                    aimTimestampMs = if (state.mediaType == MediaType.VIDEO) state.aimTimestampMs else null,
-                    aimFocusX = state.aimFocusX.coerceIn(0f, 1f),
-                    aimFocusY = state.aimFocusY.coerceIn(0f, 1f),
-                    targetType = state.targetType.name,
-                    standX = state.stand?.x?.coerceIn(0f, 1f),
-                    standY = state.stand?.y?.coerceIn(0f, 1f),
-                    landX = state.land?.x?.coerceIn(0f, 1f),
-                    landY = state.land?.y?.coerceIn(0f, 1f),
-                    wallEndX = if (state.targetType == TargetType.WALL) state.wallEnd?.x?.coerceIn(0f, 1f) else null,
-                    wallEndY = if (state.targetType == TargetType.WALL) state.wallEnd?.y?.coerceIn(0f, 1f) else null,
+                    durationMs = if (currentState.mediaType == MediaType.VIDEO) currentState.durationMs else null,
+                    aimTimestampMs = if (currentState.mediaType == MediaType.VIDEO) currentState.aimTimestampMs else null,
+                    aimFocusX = currentState.aimFocusX.coerceIn(0f, 1f),
+                    aimFocusY = currentState.aimFocusY.coerceIn(0f, 1f),
+                    targetType = currentState.targetType.name,
+                    standX = currentState.stand?.x?.coerceIn(0f, 1f),
+                    standY = currentState.stand?.y?.coerceIn(0f, 1f),
+                    landX = currentState.land?.x?.coerceIn(0f, 1f),
+                    landY = currentState.land?.y?.coerceIn(0f, 1f),
+                    wallEndX = if (currentState.targetType == TargetType.WALL) currentState.wallEnd?.x?.coerceIn(0f, 1f) else null,
+                    wallEndY = if (currentState.targetType == TargetType.WALL) currentState.wallEnd?.y?.coerceIn(0f, 1f) else null,
                     createdAt = if (createdAt > 0L) createdAt else now,
                     updatedAt = now,
                 )
-                withContext(ioDispatcher) { source.saveLineup(entity) }
+                withContext(ioDispatcher) {
+                    source.saveLineup(entity)
+                    if (mediaWorkUuid != draftUuid && hasDraftMediaOnDisk) {
+                        source.deleteLineupMedia(mediaWorkUuid)
+                    }
+                }
             }.onSuccess {
                 hasDraftMediaOnDisk = false
+                mediaMutated = false
                 _uiState.update { it.copy(isSaving = false, savedUuid = draftUuid) }
             }.onFailure { err ->
                 _uiState.update {
@@ -511,11 +582,18 @@ class EditorViewModel(
         }
     }
 
-    /** Clean up unsaved media folder if the user backs out of creating a brand-new lineup. */
+    /**
+     * Clean up unsaved draft media folder off the main thread.
+     * For new lineups this removes the unsaved [draftUuid] dir; for edit mode it removes only the
+     * isolated `.edit_*` staging dir, leaving the live lineup's media untouched.
+     */
     fun discardDraftIfNew() {
-        if (!_uiState.value.isEditing && hasDraftMediaOnDisk && _uiState.value.savedUuid == null) {
-            source.deleteLineupMedia(draftUuid)
+        if (hasDraftMediaOnDisk && _uiState.value.savedUuid == null) {
             hasDraftMediaOnDisk = false
+            val toDelete = mediaWorkUuid
+            CoroutineScope(SupervisorJob() + ioDispatcher).launch {
+                source.deleteLineupMedia(toDelete)
+            }
         }
     }
 
@@ -523,6 +601,7 @@ class EditorViewModel(
 
     override fun onCleared() {
         aimExtractJob?.cancel()
+        discardDraftIfNew()
         super.onCleared()
     }
 

@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -107,7 +108,13 @@ fun LookupScreen(
         )
 
         if (state.selectedAgentUnknown || state.selectedMapUnknown) {
-            UnknownDataBanner(onOpenSettings = onOpenSettings)
+            UnknownDataBanner(
+                message = LineupPresentation.unknownDataBannerLabel(
+                    unknownMap = state.selectedMapUnknown,
+                    unknownAgent = state.selectedAgentUnknown,
+                ),
+                onOpenSettings = onOpenSettings,
+            )
         }
 
         SideAndViewRow(
@@ -295,7 +302,10 @@ private fun LockSelectorTile(
 }
 
 @Composable
-private fun UnknownDataBanner(onOpenSettings: () -> Unit) {
+private fun UnknownDataBanner(
+    message: String,
+    onOpenSettings: () -> Unit,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -309,7 +319,7 @@ private fun UnknownDataBanner(onOpenSettings: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = LineupPresentation.UNKNOWN_AGENT_LABEL,
+            text = message,
             style = ZvalType.ChipSmall,
             color = ZvalColors.LandGold,
             modifier = Modifier.weight(1f),
@@ -579,11 +589,13 @@ private fun MinimapLookupBody(
             else -> emptyList()
         }
         if (previewItems.isNotEmpty()) {
-            ClusterPreviewBar(
-                items = previewItems,
-                isClusterMode = state.clusterLineups.size > 1,
-                onOpenDetail = onOpenDetail,
-            )
+            key(previewItems.map { it.uuid }) {
+                ClusterPreviewBar(
+                    items = previewItems,
+                    isClusterMode = state.clusterLineups.size > 1,
+                    onOpenDetail = onOpenDetail,
+                )
+            }
         }
     }
 }
@@ -630,7 +642,7 @@ private fun ClusterPreviewBar(
             pageSpacing = 10.dp,
             modifier = Modifier.fillMaxWidth(),
         ) { page ->
-            val card = items[page]
+            val card = items.getOrNull(page) ?: return@HorizontalPager
             SelectedLineupPreviewCard(card = card, onClick = { onOpenDetail(card.uuid) })
         }
     }

@@ -81,6 +81,16 @@ object MinimapClustering {
             if (d <= radiusNorm) m.id to d else null
         }.sortedBy { it.second }.map { it.first }
 
+    fun hitTestGroups(markers: List<MinimapMarker>, tap: Point2D, radiusNorm: Float): List<String> {
+        val grouped = groups(markers, radiusNorm)
+        val best = grouped.mapNotNull { group ->
+            val anchor = group.first().anchor ?: return@mapNotNull null
+            val d = MinimapCoordTransform.distance(anchor.x, anchor.y, tap.x, tap.y)
+            if (d <= radiusNorm) group to d else null
+        }.minByOrNull { it.second }?.first
+        return best?.map { it.id }.orEmpty()
+    }
+
     fun groups(markers: List<MinimapMarker>, radiusNorm: Float): List<List<MinimapMarker>> {
         val withAnchor = markers.filter { it.anchor != null }
         val assigned = BooleanArray(withAnchor.size)
@@ -137,7 +147,7 @@ fun MinimapCanvas(
     var containerSize by remember { mutableStateOf(IntSize.Zero) }
     var scale by remember { mutableFloatStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
-    val textMeasurer = rememberTextMeasurer()
+    val textMeasurer = rememberTextMeasurer(cacheSize = 48)
 
     val currentMarkers by rememberUpdatedState(markers)
     val currentEdit by rememberUpdatedState(editState)
@@ -214,7 +224,7 @@ fun MinimapCanvas(
                         return@detectTapGestures
                     }
                     val radius = MinimapCoordTransform.clusterRadiusNormalized(touchRadiusPx, fit, scale)
-                    val hits = MinimapClustering.hitTest(currentMarkers, norm, radius)
+                    val hits = MinimapClustering.hitTestGroups(currentMarkers, norm, radius)
                     if (hits.isEmpty()) emptyTap() else clusterTap(hits)
                 }
             },
