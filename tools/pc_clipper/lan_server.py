@@ -10,6 +10,7 @@ import re
 import shutil
 import socket
 import subprocess
+import sys
 import tempfile
 import threading
 import urllib.parse
@@ -19,6 +20,10 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+
+_REPO_ROOT = str(Path(__file__).resolve().parents[2])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
 
 from tools.pc_clipper.clipper_core import build_zip_pack, export_clip, validate_lineup_item
 from tools.pc_clipper.ffmpeg_locator import locate_ffmpeg, probe_capabilities, save_ffmpeg_path
