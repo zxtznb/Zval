@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -166,7 +167,13 @@ fun MinimapCanvas(
 
     fun fitRect(): FitRect {
         val intrinsic = painter.intrinsicSize
-        val (iw, ih) = if (intrinsic.isSpecified() && intrinsic.width > 0f && intrinsic.height > 0f) {
+        val (iw, ih) = if (
+            intrinsic.isSpecified &&
+            intrinsic.width.isFinite() &&
+            intrinsic.height.isFinite() &&
+            intrinsic.width > 0f &&
+            intrinsic.height > 0f
+        ) {
             intrinsic.width to intrinsic.height
         } else {
             DEFAULT_MINIMAP_EDGE to DEFAULT_MINIMAP_EDGE
@@ -256,8 +263,6 @@ fun MinimapCanvas(
         }
     }
 }
-
-private fun Size.isSpecified(): Boolean = width.isFinite() && height.isFinite()
 
 private class Projector(val fit: FitRect, val canvas: Size, val scale: Float, val pan: Offset) {
     fun toScreen(x: Float, y: Float): Offset {
